@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xSparrow portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a cybersecurity practitioner and programmer going by 0xSparrow. Small bird, root access. Red team and penetration testing portfolio. Hacker terminal layout with a sticky sidebar, terminal windows for about, skills, projects, writeups, certifications and contact. Animated matrix rain background, glitch title, typing roles and boot log. Neon magenta and cyan on deep violet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky identity sidebar on the left, content as stacked terminal windows on the right. Single dark theme by choice. */
+:root{
+  --bg:#0a0612; --surface:#120a22; --ink:#ece8ff; --muted:#9a8fc2; --line:#2b1c4d; --accent:#ff2bd6; --accent2:#19e3ff; --accent-ink:#0a0612;
+  --glow:0 0 18px rgba(255,43,214,.45); --glow2:0 0 14px rgba(25,227,255,.4);
+  --display:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; --title:"Orbitron","JetBrains Mono",sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+::selection{background:var(--accent);color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none}
+.scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.12) 3px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(25,227,255,.07),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:translateY(calc(100vh + 240px))}}
+@media (max-width:860px){.scan::after{display:none}}
+.shell{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.side,main,.id,.win{min-width:0}
+@media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 14px 40px}}
+@media (max-width:480px){body{font-size:15px}.pane{padding:16px!important}.glitch{font-size:26px!important}.bar{padding:8px 12px!important}.path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cta .btn,.links .btn{flex:1 1 100%;text-align:center}}
+</style>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<style>
+.side{position:sticky;top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (max-width:860px){.side{position:static}}
+.id{background:rgba(18,10,34,.88);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 0 0 1px rgba(25,227,255,.06),var(--glow2)}
+.id .tagline{font-family:var(--display);font-size:11px;color:var(--accent2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.glitch{position:relative;font-family:var(--title);font-weight:900;font-size:30px;line-height:1.05;letter-spacing:.01em;display:inline-block;color:var(--ink)}
+.glitch b{color:var(--accent);text-shadow:var(--glow);font-weight:900}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none}
+.glitch::before{color:var(--accent2);transform:translate(-2px,0);clip-path:inset(0 0 100% 0);animation:g1 5s steps(1) infinite}
+.glitch::after{color:var(--accent);transform:translate(2px,0);clip-path:inset(100% 0 0 0);animation:g2 5s steps(1) infinite}
+@keyframes g1{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(10% 0 55% 0)}91%{clip-path:inset(60% 0 8% 0)}93%{clip-path:inset(30% 0 40% 0)}95%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,88%,100%{clip-path:inset(100% 0 0 0)}90%{clip-path:inset(50% 0 20% 0)}92%{clip-path:inset(5% 0 70% 0)}94%{clip-path:inset(70% 0 5% 0)}96%{clip-path:inset(100% 0 0 0)}}
+.roleline{font-family:var(--display);font-size:13px;margin:14px 0 0;min-height:42px;color:var(--ink)}
+.roleline::before{content:"> ";color:var(--accent2)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--accent2);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stat{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px;font-family:var(--display);font-size:12px;color:var(--muted)}
+.stat b{color:var(--ink);font-weight:400}
+.stat i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:var(--glow2);margin-right:8px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.menu{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:13px;background:rgba(18,10,34,.88);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.menu a{display:flex;gap:10px;padding:10px 16px;text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line);transition:background .2s,color .2s,padding .2s}
+.menu li:last-child a{border-bottom:0}
+.menu a span{color:var(--accent)}
+.menu a:hover,.menu a.on{background:rgba(255,43,214,.1);color:var(--accent2);padding-left:22px}
+.menu a.on::after{content:"◂";margin-left:auto;color:var(--accent)}
+@media (max-width:860px){.menu{display:flex;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu li{flex:none}.menu a{border-bottom:0;border-right:1px solid var(--line);white-space:nowrap}.menu a:hover,.menu a.on{padding-left:16px}.menu a.on::after{content:none}}
+</style>
+<div class="shell">
+<aside class="side">
+  <div class="id">
+    <div class="tagline">// operator</div>
+    <h1 class="glitch" data-text="0xSparrow">0x<b>Sparrow</b></h1>
+    <p class="roleline"><span id="role">Cybersecurity &amp; Software Developer</span><span class="cur"></span></p>
+    <ul class="stat">
+      <li><i></i><b>status</b> online</li>
+      <li>os&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Linux, Windows</b></li>
+      <li>focus&nbsp;&nbsp; <b>red team, pentest</b></li>
+      <li>code&nbsp;&nbsp;&nbsp; <b>Python, C, C++, ASM</b></li>
+    </ul>
+  </div>
+  <nav aria-label="Sections">
+    <ul class="menu">
+      <li><a href="#boot" class="on"><span>01</span>whoami</a></li>
+      <li><a href="#skills"><span>02</span>skills</a></li>
+      <li><a href="#projects"><span>03</span>projects</a></li>
+      <li><a href="#writeups"><span>04</span>writeups</a></li>
+      <li><a href="#certs"><span>05</span>certs</a></li>
+      <li><a href="#contact"><span>06</span>connect</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+
+<style>
+.win{background:rgba(18,10,34,.9);border:1px solid var(--line);border-radius:8px;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px;box-shadow:inset 0 0 50px rgba(255,43,214,.04)}
+.win:hover{border-color:rgba(25,227,255,.4)}
+.bar{display:flex;align-items:center;gap:12px;padding:9px 14px;background:rgba(43,28,77,.55);border-bottom:1px solid var(--line);font-family:var(--display);font-size:12px;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i:nth-child(1){background:var(--accent)}
+.dots i:nth-child(2){background:#ffd23f}
+.dots i:nth-child(3){background:var(--accent2)}
+.path b{color:var(--accent2);font-weight:600}
+.pane{padding:20px}
+.cmd{font-family:var(--display);font-size:13px;color:var(--muted);margin:0 0 14px}
+.cmd span{color:var(--accent2)}
+.cmd em{font-style:normal;color:var(--ink)}
+.sample{font-family:var(--display);font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:3px;padding:1px 6px;margin-left:8px;font-weight:400;vertical-align:middle}
+.log{font-family:var(--display);font-size:12.5px;color:var(--muted);display:grid;gap:3px;margin-bottom:18px}
+.log div{animation:fadeup .5s ease-out backwards}
+.log div:nth-child(1){animation-delay:.1s}.log div:nth-child(2){animation-delay:.45s}.log div:nth-child(3){animation-delay:.8s}.log div:nth-child(4){animation-delay:1.15s}
+.log .ok{color:var(--accent2)}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}}
+.about p{margin:0 0 14px;max-width:64ch}
+.about h2{font-family:var(--title);font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0 0 14px}
+.about h2 b{color:var(--accent);text-shadow:var(--glow)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{font-family:var(--display);font-size:13px;font-weight:600;text-decoration:none;padding:10px 16px;border:1px solid var(--accent2);color:var(--accent2);border-radius:4px;display:inline-block;transition:box-shadow .2s,transform .2s,background .2s}
+.btn:hover{box-shadow:var(--glow2);transform:translateY(-1px);background:rgba(25,227,255,.08)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:var(--glow)}
+.btn.primary:hover{background:var(--accent)}
+</style>
+<section class="win" id="boot">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~</b></span></div>
+  <div class="pane about">
+    <div class="log" aria-hidden="true">
+      <div>[ <span class="ok">ok</span> ] loading profile 0xSparrow</div>
+      <div>[ <span class="ok">ok</span> ] mounting skills, projects, writeups</div>
+      <div>[ <span class="ok">ok</span> ] encrypted channel ready</div>
+      <div>[ <span class="ok">ok</span> ] access granted</div>
+    </div>
+    <p class="cmd"><span>$</span> <em>cat about.txt</em></p>
+    <h2>Small bird. <b>Root</b> access.</h2>
+    <p>I work in cybersecurity and programming, and I live in a Linux terminal. My field is offensive security: red teaming and penetration testing, backed by web security, reverse engineering and OSINT, with code in Python, C, C++ and assembly.</p>
+    <p>I also build for other hackers. One of my projects is a community platform with writeups, CTFs, practice machines and a leaderboard.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">./view_projects.sh</a>
+      <a class="btn" href="#contact">./connect.sh</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.scanout{display:grid;gap:0;font-family:var(--display);font-size:13px}
+.grp{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);animation:fadeup .55s ease-out backwards;animation-delay:var(--d,0s)}
+.grp:last-child{border-bottom:0}
+.grp .n{color:var(--muted)}
+.grp .n b{color:var(--accent2);font-weight:600;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--display);font-size:12px;padding:3px 9px;border:1px solid var(--line);color:var(--accent2);border-radius:3px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.tag:hover{border-color:var(--accent2);box-shadow:var(--glow2)}
+@media (max-width:560px){.grp{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="win" id="skills">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/skills</b></span></div>
+  <div class="pane">
+    <p class="cmd"><span>$</span> <em>./scan --skills --verbose</em></p>
+    <div class="scanout">
+      <div class="grp" style="--d:.1s"><span class="n"><b>[open]</b>domains</span><div class="tags"><span class="tag">Red teaming</span><span class="tag">Penetration testing</span><span class="tag">Web security</span><span class="tag">Reverse engineering</span><span class="tag">OSINT</span></div></div>
+      <div class="grp" style="--d:.35s"><span class="n"><b>[open]</b>languages</span><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Assembly</span></div></div>
+      <div class="grp" style="--d:.6s"><span class="n"><b>[open]</b>systems</span><div class="tags"><span class="tag">Linux</span><span class="tag">Windows</span></div></div>
+      <div class="grp" style="--d:.85s"><span class="n"><b>[open]</b>tools</span><div class="tags"><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Hashcat</span><span class="tag">Gobuster</span><span class="tag">Hydra</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:16px 18px;background:rgba(10,6,18,.55);transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-left-color:var(--accent2);transform:translateX(4px);box-shadow:var(--glow2)}
+.card h3{font-family:var(--display);font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.card h3::before{content:"drwxr-xr-x";font-size:11px;font-weight:400;color:var(--muted);margin-right:8px}
+.card p{margin:8px 0 12px;color:var(--muted);max-width:64ch}
+.card .tags{margin:0 0 12px}
+.lnk{font-family:var(--display);font-size:13px;color:var(--accent2);text-decoration:none;font-weight:600}
+.lnk:hover{text-decoration:underline}
+</style>
+<section class="win" id="projects">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/projects</b></span></div>
+  <div class="pane">
+    <p class="cmd"><span>$</span> <em>ls -la ./projects</em></p>
+    <div class="proj">
+      <article class="card">
+        <h3>RootForge</h3>
+        <p>A community platform for hackers: writeups, CTF challenges, practice machines, a leaderboard and live chat.</p>
+        <div class="tags"><span class="tag">full-stack</span><span class="tag">ctf infra</span><span class="tag">community</span></div>
+        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
+      </article>
+      <article class="card">
+        <h3>coming-soon-01<span class="sample">placeholder</span></h3>
+        <p>Placeholder. A tool or exploit write-up will land here soon.</p>
+        <div class="tags"><span class="tag">in progress</span></div>
+        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
+      </article>
+      <article class="card">
+        <h3>coming-soon-02<span class="sample">placeholder</span></h3>
+        <p>Placeholder. Another project is coming soon.</p>
+        <div class="tags"><span class="tag">in progress</span></div>
+        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.rows{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:13px}
+.rows li{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line);transition:background .2s,padding .2s}
+.rows li:hover{background:rgba(25,227,255,.05);padding-left:8px}
+.rows .d{color:var(--muted)}
+.rows .k{color:var(--accent)}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cert{border:1px solid var(--line);border-radius:6px;padding:14px;background:rgba(10,6,18,.55);font-family:var(--display);font-size:13px}
+.cert::before{content:"[ pending ]";display:block;font-size:10px;color:var(--accent2);margin-bottom:6px;letter-spacing:.08em}
+.cert small{display:block;color:var(--muted);margin-top:4px}
+@media (max-width:640px){.rows li{grid-template-columns:1fr;gap:2px}.certs{grid-template-columns:1fr}}
+</style>
+<section class="win" id="writeups">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/writeups</b><span class="sample">coming soon</span></span></div>
+  <div class="pane">
+    <p class="cmd"><span>$</span> <em>cat writeups.log | tail -n 3</em></p>
+    <ul class="rows">
+      <li><span class="d">HTB</span><span>First writeup, coming soon</span><span class="k">tbd</span></li>
+      <li><span class="d">CTF</span><span>CTF writeup, coming soon</span><span class="k">tbd</span></li>
+      <li><span class="d">THM</span><span>Walkthrough, coming soon</span><span class="k">tbd</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="win" id="certs">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/certs</b><span class="sample">coming soon</span></span></div>
+  <div class="pane">
+    <p class="cmd"><span>$</span> <em>gpg --list-keys</em></p>
+    <div class="certs">
+      <div class="cert">Certification<small>Coming soon</small></div>
+      <div class="cert">Certification<small>Coming soon</small></div>
+      <div class="cert">Platform badge<small>Coming soon</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact h2{font-family:var(--title);font-size:clamp(22px,4.5vw,32px);line-height:1.2;margin:0 0 10px;text-shadow:var(--glow)}
+.contact p{color:var(--muted);max-width:56ch;margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.mail{font-family:var(--display);font-size:14px;margin-top:18px;color:var(--muted)}
+.mail b{color:var(--accent2);font-weight:400}
+footer{font-family:var(--display);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 2px}
+</style>
+<section class="win contact" id="contact">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/connect</b></span></div>
+  <div class="pane">
+    <p class="cmd"><span>$</span> <em>./connect.sh --secure</em></p>
+    <h2>Let's talk security.</h2>
+    <p>Small bird. Root access. Find my code and projects on GitHub.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/0xsp4rrow">github.com/0xsp4rrow</a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 0xSparrow</span><span>no trackers. just html, css and a little js<span class="cur"></span></span></footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Matrix rain
+  var cv = document.getElementById('rain'), cx = cv.getContext('2d');
+  var chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}$#'.split('');
+  var fs = 16, cols, drops, w, h, dpr = Math.min(window.devicePixelRatio || 1, 3), lastW = 0;
+  function size(){
+    w = innerWidth; h = innerHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / fs);
+    drops = []; for (var i = 0; i < cols; i++) drops[i] = Math.random() * -50;
+    cx.fillStyle = '#0a0612'; cx.fillRect(0, 0, w, h);
+    lastW = w;
+  }
+  size();
+  addEventListener('resize', function(){ if (innerWidth !== lastW) size(); });
+  function rain(){
+    cx.fillStyle = 'rgba(10,6,18,.12)'; cx.fillRect(0, 0, w, h);
+    cx.font = fs + 'px JetBrains Mono, monospace';
+    for (var i = 0; i < cols; i++){
+      var c = chars[(Math.random() * chars.length) | 0];
+      cx.fillStyle = (i % 5 === 0) ? '#ff2bd6' : '#19e3ff';
+      cx.fillText(c, i * fs, drops[i] * fs);
+      if (drops[i] * fs > h && Math.random() > .975) drops[i] = 0;
+      drops[i] += .6;
+    }
+  }
+  var timer;
+  function start(){ if (!reduce && !timer) timer = setInterval(rain, 60); }
+  function stop(){ clearInterval(timer); timer = null; }
+  start();
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+
+  // Typing roles
+  var roleEl = document.getElementById('role');
+  var roles = ['Cybersecurity & Software Developer', 'Red Team', 'Penetration Testing', 'Web security', 'Reverse engineering'];
+  var ri = 0, ci = roles[0].length, del = true;
+  function typeLoop(){
+    var cur = roles[ri];
+    if (del){
+      ci--; roleEl.textContent = cur.slice(0, ci);
+      if (ci <= 0){ del = false; ri = (ri + 1) % roles.length; }
+      setTimeout(typeLoop, 28);
+    } else {
+      var nx = roles[ri]; ci++; roleEl.textContent = nx.slice(0, ci);
+      if (ci >= nx.length){ del = true; setTimeout(typeLoop, 2200); return; }
+      setTimeout(typeLoop, 55);
+    }
+  }
+  if (!reduce) setTimeout(typeLoop, 2600);
+
+  // Text scramble on nav hover
+  var glyphs = '01#$%&@<>/\\|[]{}';
+  function scramble(el){
+    if (reduce || el._busy) return;
+    var span = el.lastChild, orig = span.textContent, f = 0; el._busy = true;
+    var iv = setInterval(function(){
+      var out = '';
+      for (var i = 0; i < orig.length; i++) out += (i < f / 2) ? orig[i] : glyphs[(Math.random() * glyphs.length) | 0];
+      span.textContent = out; f++;
+      if (f / 2 >= orig.length){ clearInterval(iv); span.textContent = orig; el._busy = false; }
+    }, 35);
+  }
+  var links = document.querySelectorAll('.menu a');
+  links.forEach(function(a){ a.addEventListener('mouseenter', function(){ scramble(a); }); });
+
+  // Active section highlight
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('on'); });
+          var a = map[e.target.id]; if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
