@@ -4,137 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sparrow — Offensive Security Specialist</title>
-    <meta
-      name="description"
-      content="Sparrow — Offensive security specialist: Red Team, IoT penetration testing, reverse engineering, malware analysis. Authorized engagements only."
-    />
+    <meta name="description" content="Sparrow — Offensive security specialist: Red Team, IoT penetration testing, reverse engineering, malware analysis. Authorized engagements only." />
     <meta name="author" content="Sparrow" />
-    <meta
-      name="keywords"
-      content="red team, penetration testing, IoT security, reverse engineering, malware analysis, Sparrow, RootforgeCTF"
-    />
+    <meta name="keywords" content="red team, penetration testing, IoT security, reverse engineering, malware analysis, Sparrow, RootforgeCTF" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://0xsp4rrow.github.io/" />
 
-    <!-- Open Graph -->
-    <meta
-      property="og:title"
-      content="Sparrow — Offensive Security Specialist"
-    />
-    <meta
-      property="og:description"
-      content="Red Team · IoT Security · Reverse Engineering · Malware Analysis"
-    />
+    <meta property="og:title" content="Sparrow — Offensive Security Specialist" />
+    <meta property="og:description" content="Red Team · IoT Security · Reverse Engineering · Malware Analysis" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://0xsp4rrow.github.io/" />
-    <meta
-      property="og:image"
-      content="https://0xsp4rrow.github.io/og-image.png"
-    />
+    <meta property="og:image" content="https://0xsp4rrow.github.io/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e14'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='bold' text-anchor='middle' fill='%2300ff9d'%3ES%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e14'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='bold' text-anchor='middle' fill='%2300ff9d'%3ES%3C/text%3E%3C/svg%3E" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <a
-      href="#main"
-      class="skip-link"
-      data-en="Skip to content"
-      data-ar="تخطَّ إلى المحتوى"
-      >Skip to content</a
-    >
+    <a href="#main" class="skip-link" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
 
     <!-- NAV -->
     <nav class="nav" aria-label="Primary">
       <div class="container nav-inner">
         <a href="#top" class="brand" aria-label="Sparrow home">
-          <span class="brand-dot">▸</span>sparrow<span class="brand-suffix"
-            >@sec</span
-          >
+          <span class="brand-dot">▸</span>sparrow<span class="brand-suffix">@sec</span>
         </a>
         <ul class="nav-links" id="navLinks">
           <li><a href="#about" data-en="About" data-ar="عنّي">About</a></li>
-          <li>
-            <a href="#services" data-en="Services" data-ar="الخدمات"
-              >Services</a
-            >
-          </li>
-          <li>
-            <a href="#projects" data-en="Projects" data-ar="المشاريع"
-              >Projects</a
-            >
-          </li>
-          <li>
-            <a href="#writeups" data-en="Write-ups" data-ar="مقالات"
-              >Write-ups</a
-            >
-          </li>
-          <li>
-            <a href="#ethics" data-en="Ethics" data-ar="الأخلاقيات">Ethics</a>
-          </li>
-          <li>
-            <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
-          </li>
+          <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+          <li><a href="#writeups" data-en="Write-ups" data-ar="مقالات">Write-ups</a></li>
+          <li><a href="#ethics" data-en="Ethics" data-ar="الأخلاقيات">Ethics</a></li>
+          <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <button
-            class="lang-btn"
-            id="langToggle"
-            aria-label="Switch language"
-            title="AR / EN"
-          >
+          <button class="lang-btn" id="langToggle" aria-label="Switch language" title="AR / EN">
             <span id="langLabel">AR</span>
           </button>
-          <button
-            class="icon-btn"
-            id="themeToggle"
-            aria-label="Toggle theme"
-            title="Theme"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-              />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
           </button>
-          <button
-            class="icon-btn menu-toggle"
-            id="menuToggle"
-            aria-label="Toggle menu"
-            aria-expanded="false"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M3 6h18M3 12h18M3 18h18" />
             </svg>
           </button>
@@ -150,90 +68,41 @@
             <div>
               <span class="status-badge">
                 <span class="status-dot"></span>
-                <span
-                  data-en="Available for authorized engagements"
-                  data-ar="متاح لمهام مصرّح بها"
-                  >Available for authorized engagements</span
-                >
+                <span data-en="Available for authorized engagements" data-ar="متاح لمهام مصرّح بها">Available for authorized engagements</span>
               </span>
-              <h1
-                data-en="I help organizations find <span class='accent'>vulnerabilities</span> before attackers do."
-                data-ar="بساعد المؤسسات تكتشف <span class='accent'>الثغرات</span> قبل المهاجمين."
-              >
-                I help organizations find
-                <span class="accent">vulnerabilities</span> before attackers do.
+              <h1 data-en="I help organizations find <span class='accent'>vulnerabilities</span> before attackers do." data-ar="بساعد المؤسسات تكتشف <span class='accent'>الثغرات</span> قبل المهاجمين.">
+                I help organizations find <span class="accent">vulnerabilities</span> before attackers do.
               </h1>
-              <p
-                class="hero-sub"
-                data-en="Sparrow — Offensive Security Specialist"
-                data-ar="Sparrow — متخصص أمن هجومي"
-              >
+              <p class="hero-sub" data-en="Sparrow — Offensive Security Specialist" data-ar="Sparrow — متخصص أمن هجومي">
                 Sparrow — Offensive Security Specialist
               </p>
               <div class="hero-tags">
                 <span data-en="Red Team" data-ar="Red Team">Red Team</span>
-                <span data-en="IoT Security" data-ar="أمن إنترنت الأشياء"
-                  >IoT Security</span
-                >
-                <span data-en="Reverse Engineering" data-ar="هندسة عكسية"
-                  >Reverse Engineering</span
-                >
-                <span data-en="Malware Analysis" data-ar="تحليل برمجيات خبيثة"
-                  >Malware Analysis</span
-                >
+                <span data-en="IoT Security" data-ar="أمن إنترنت الأشياء">IoT Security</span>
+                <span data-en="Reverse Engineering" data-ar="هندسة عكسية">Reverse Engineering</span>
+                <span data-en="Malware Analysis" data-ar="تحليل برمجيات خبيثة">Malware Analysis</span>
               </div>
               <div class="hero-cta">
-                <a
-                  href="#contact"
-                  class="btn btn-primary"
-                  data-en="Request an Assessment →"
-                  data-ar="اطلب تقييم →"
-                  >Request an Assessment →</a
-                >
-                <a
-                  href="assets/cv.pdf"
-                  class="btn btn-ghost"
-                  download
-                  data-en="Download CV"
-                  data-ar="تحميل السيرة الذاتية"
-                  >Download CV</a
-                >
+                <a href="#contact" class="btn btn-primary" data-en="Request an Assessment →" data-ar="اطلب تقييم →">Request an Assessment →</a>
+                <a href="assets/cv.pdf" class="btn btn-ghost" download data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</a>
               </div>
             </div>
             <div class="terminal" aria-hidden="true" dir="ltr">
               <div class="terminal-bar">
                 <div class="terminal-dots">
-                  <span class="dot-r"></span><span class="dot-y"></span
-                  ><span class="dot-g"></span>
+                  <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 </div>
                 <span class="terminal-title">sparrow@sec ~</span>
               </div>
               <div class="terminal-body">
-                <div>
-                  <span class="prompt">$</span> <span class="cmd">whoami</span>
-                </div>
+                <div><span class="prompt">$</span> <span class="cmd">whoami</span></div>
                 <div class="out">sparrow — offensive security</div>
-                <div>
-                  <span class="prompt">$</span>
-                  <span class="cmd">cat focus.txt</span>
-                </div>
-                <div class="out">
-                  red_team, iot, reverse_engineering, malware_analysis
-                </div>
-                <div>
-                  <span class="prompt">$</span>
-                  <span class="cmd">./authorize.sh</span>
-                </div>
+                <div><span class="prompt">$</span> <span class="cmd">cat focus.txt</span></div>
+                <div class="out">red_team, iot, reverse_engineering, malware_analysis</div>
+                <div><span class="prompt">$</span> <span class="cmd">./authorize.sh</span></div>
                 <div class="ok">✓ scope &amp; rules of engagement required</div>
-                <div>
-                  <span class="prompt">$</span>
-                  <span class="cmd">--status</span>
-                </div>
-                <div class="ok">
-                  ✓ RootforgeCTF is live: 0xsp4rrow.github.io/RootforgeCTF/<span
-                    class="cursor"
-                  ></span>
-                </div>
+                <div><span class="prompt">$</span> <span class="cmd">--status</span></div>
+                <div class="ok">✓ RootforgeCTF is live: 0xsp4rrow.github.io/RootforgeCTF/<span class="cursor"></span></div>
               </div>
             </div>
           </div>
@@ -244,42 +113,10 @@
       <section class="trust" aria-label="Highlights">
         <div class="container">
           <div class="trust-grid">
-            <div>
-              <div class="trust-num">4</div>
-              <div
-                class="trust-label"
-                data-en="Core services"
-                data-ar="خدمات أساسية"
-              >
-                Core services
-              </div>
-            </div>
-            <div>
-              <div class="trust-num">1</div>
-              <div class="trust-label" data-en="Project live" data-ar="مشروع متاح">
-                Project live
-              </div>
-            </div>
-            <div>
-              <div class="trust-num">100%</div>
-              <div
-                class="trust-label"
-                data-en="Authorized engagements"
-                data-ar="مهام مصرّح بها"
-              >
-                Authorized engagements
-              </div>
-            </div>
-            <div>
-              <div class="trust-num">0</div>
-              <div
-                class="trust-label"
-                data-en="Unethical work"
-                data-ar="أعمال غير أخلاقية"
-              >
-                Unethical work
-              </div>
-            </div>
+            <div><div class="trust-num">4</div><div class="trust-label" data-en="Core services" data-ar="خدمات أساسية">Core services</div></div>
+            <div><div class="trust-num">1</div><div class="trust-label" data-en="Project live" data-ar="مشروع متاح">Project live</div></div>
+            <div><div class="trust-num">100%</div><div class="trust-label" data-en="Authorized engagements" data-ar="مهام مصرّح بها">Authorized engagements</div></div>
+            <div><div class="trust-num">0</div><div class="trust-label" data-en="Unethical work" data-ar="أعمال غير أخلاقية">Unethical work</div></div>
           </div>
         </div>
       </section>
@@ -290,72 +127,39 @@
           <div class="section-head">
             <div class="eyebrow" data-en="whoami" data-ar="من أنا">whoami</div>
             <h2 data-en="About Sparrow" data-ar="عن Sparrow">About Sparrow</h2>
-            <p
-              class="lead"
-              data-en="Offensive security practitioner focused on realistic, authorized testing — and clear, actionable reporting."
-              data-ar="ممارس أمن هجومي، بتركيز على اختبارات واقعية ومصرّح بها — وتقارير واضحة قابلة للتنفيذ."
-            >
-              Offensive security practitioner focused on realistic, authorized
-              testing — and clear, actionable reporting.
+            <p class="lead" data-en="Offensive security practitioner focused on realistic, authorized testing — and clear, actionable reporting." data-ar="ممارس أمن هجومي، بتركيز على اختبارات واقعية ومصرّح بها — وتقارير واضحة قابلة للتنفيذ.">
+              Offensive security practitioner focused on realistic, authorized testing — and clear, actionable reporting.
             </p>
           </div>
           <div class="about-grid">
             <div class="about-text">
-              <p
-                data-en="I'm <strong>Sparrow</strong>, an offensive security specialist working across <strong>Red Team engagements</strong>, <strong>IoT security assessments</strong>, <strong>reverse engineering</strong>, and <strong>malware analysis</strong>."
-                data-ar="أنا <strong>Sparrow</strong>، متخصص أمن هجومي بشتغل في <strong>مهام Red Team</strong>، و<strong>تقييم أمن إنترنت الأشياء</strong>، و<strong>الهندسة العكسية</strong>، و<strong>تحليل البرمجيات الخبيثة</strong>."
-              >
-                I'm <strong>Sparrow</strong>, an offensive security specialist
-                working across <strong>Red Team engagements</strong>,
-                <strong>IoT security assessments</strong>,
-                <strong>reverse engineering</strong>, and
-                <strong>malware analysis</strong>.
+              <p data-en="I'm <strong>Sparrow</strong>, an offensive security specialist working across <strong>Red Team engagements</strong>, <strong>IoT security assessments</strong>, <strong>reverse engineering</strong>, and <strong>malware analysis</strong>." data-ar="أنا <strong>Sparrow</strong>، متخصص أمن هجومي بشتغل في <strong>مهام Red Team</strong>، و<strong>تقييم أمن إنترنت الأشياء</strong>، و<strong>الهندسة العكسية</strong>، و<strong>تحليل البرمجيات الخبيثة</strong>.">
+                I'm <strong>Sparrow</strong>, an offensive security specialist working across <strong>Red Team engagements</strong>, <strong>IoT security assessments</strong>, <strong>reverse engineering</strong>, and <strong>malware analysis</strong>.
               </p>
-              <p
-                data-en="My approach is simple: <strong>authorization first</strong>, methodology over noise, and reports a developer can act on. Every engagement starts with a defined scope and Rules of Engagement — and ends with findings prioritized by real business impact."
-                data-ar="منهجي بسيط: <strong>التصريح أولاً</strong>، المنهجية أهم من الضجيج، وتقرير يقدر المطور يشتغل عليه. كل مهمة بتبدأ بنطاق محدد وRules of Engagement — وبتنتهي بنتائج مرتبة حسب الأثر الحقيقي على العمل."
-              >
-                My approach is simple: <strong>authorization first</strong>,
-                methodology over noise, and reports a developer can act on.
-                Every engagement starts with a defined scope and Rules of
-                Engagement — and ends with findings prioritized by real business
-                impact.
+              <p data-en="My approach is simple: <strong>authorization first</strong>, methodology over noise, and reports a developer can act on. Every engagement starts with a defined scope and Rules of Engagement — and ends with findings prioritized by real business impact." data-ar="منهجي بسيط: <strong>التصريح أولاً</strong>، المنهجية أهم من الضجيج، وتقرير يقدر المطور يشتغل عليه. كل مهمة بتبدأ بنطاق محدد وRules of Engagement — وبتنتهي بنتائج مرتبة حسب الأثر الحقيقي على العمل.">
+                My approach is simple: <strong>authorization first</strong>, methodology over noise, and reports a developer can act on. Every engagement starts with a defined scope and Rules of Engagement — and ends with findings prioritized by real business impact.
               </p>
-              <p
-                data-en="I build tools and labs to understand attackers' tradecraft, and I share what I learn through write-ups and CTF content — including my live platform, <strong>RootforgeCTF</strong>."
-                data-ar="ببني أدوات ومعامل أفهم بيها أساليب المهاجمين، وبشارك اللي بتعلمه من خلال مقالات ومحتوى CTF — بما في ذلك منصتي المتاحة الآن <strong>RootforgeCTF</strong>."
-              >
-                I build tools and labs to understand attackers' tradecraft, and
-                I share what I learn through write-ups and CTF content —
-                including my live platform, <strong>RootforgeCTF</strong>.
+              <p data-en="I build tools and labs to understand attackers' tradecraft, and I share what I learn through write-ups and CTF content — including my live platform, <strong>RootforgeCTF</strong>." data-ar="ببني أدوات ومعامل أفهم بيها أساليب المهاجمين، وبشارك اللي بتعلمه من خلال مقالات ومحتوى CTF — بما في ذلك منصتي المتاحة الآن <strong>RootforgeCTF</strong>.">
+                I build tools and labs to understand attackers' tradecraft, and I share what I learn through write-ups and CTF content — including my live platform, <strong>RootforgeCTF</strong>.
               </p>
 
               <div style="margin-top: 28px">
                 <div class="skill-group">
-                  <h4 data-en="Languages" data-ar="اللغات البرمجية">
-                    Languages
-                  </h4>
+                  <h4 data-en="Languages" data-ar="اللغات البرمجية">Languages</h4>
                   <div class="skill-tags">
-                    <span>Python</span><span>C / C++</span
-                    ><span>Assembly (x86/x64)</span><span>Bash</span
-                    ><span>PowerShell</span>
+                    <span>Python</span><span>C / C++</span><span>Assembly (x86/x64)</span><span>Bash</span><span>PowerShell</span>
                   </div>
                 </div>
                 <div class="skill-group">
                   <h4 data-en="Tooling" data-ar="الأدوات">Tooling</h4>
                   <div class="skill-tags">
-                    <span>Burp Suite</span><span>Metasploit</span
-                    ><span>IDA Pro</span><span>Ghidra</span><span>Nmap</span
-                    ><span>Wireshark</span><span>Frida</span
-                    ><span>Binwalk</span>
+                    <span>Burp Suite</span><span>Metasploit</span><span>IDA Pro</span><span>Ghidra</span><span>Nmap</span><span>Wireshark</span><span>Frida</span><span>Binwalk</span>
                   </div>
                 </div>
                 <div class="skill-group">
                   <h4 data-en="Domains" data-ar="المجالات">Domains</h4>
                   <div class="skill-tags">
-                    <span>Red Team</span><span>IoT / Embedded</span
-                    ><span>Reverse Engineering</span
-                    ><span>Malware Analysis</span><span>Web App Pentest</span>
+                    <span>Red Team</span><span>IoT / Embedded</span><span>Reverse Engineering</span><span>Malware Analysis</span><span>Web App Pentest</span>
                   </div>
                 </div>
               </div>
@@ -363,51 +167,14 @@
 
             <div>
               <div class="card">
-                <h3
-                  style="margin-bottom: 14px"
-                  data-en="Trust signals"
-                  data-ar="إثباتات الثقة"
-                >
-                  Trust signals
-                </h3>
+                <h3 style="margin-bottom: 14px" data-en="Trust signals" data-ar="إثباتات الثقة">Trust signals</h3>
                 <div class="trust-list">
-                  <div class="trust-item">
-                    <span class="badge">CERT</span
-                    ><span
-                      data-en="[Add certification — e.g. OSCP / eJPT]"
-                      data-ar="[أضف شهادة — مثل OSCP / eJPT]"
-                      >[Add certification — e.g. OSCP / eJPT]</span
-                    >
-                  </div>
-                  <div class="trust-item">
-                    <span class="badge">LABS</span
-                    ><span
-                      data-en="Home AD + IoT lab (isolated)"
-                      data-ar="معمل AD + IoT منزلي (معزول)"
-                      >Home AD + IoT lab (isolated)</span
-                    >
-                  </div>
-                  <div class="trust-item">
-                    <span class="badge">CTF</span
-                    ><span
-                      data-en="[Add CTF profile / ranks]"
-                      data-ar="[أضف ملف CTF / ترتيب]"
-                      >[Add CTF profile / ranks]</span
-                    >
-                  </div>
-                  <div class="trust-item">
-                    <span class="badge">GITHUB</span
-                    ><span
-                      data-en="[Add public repos]"
-                      data-ar="[أضف مستودعات عامة]"
-                      >[Add public repos]</span
-                    >
-                  </div>
+                  <div class="trust-item"><span class="badge">CERT</span><span data-en="[Add certification — e.g. OSCP / eJPT]" data-ar="[أضف شهادة — مثل OSCP / eJPT]">[Add certification — e.g. OSCP / eJPT]</span></div>
+                  <div class="trust-item"><span class="badge">LABS</span><span data-en="Home AD + IoT lab (isolated)" data-ar="معمل AD + IoT منزلي (معزول)">Home AD + IoT lab (isolated)</span></div>
+                  <div class="trust-item"><span class="badge">CTF</span><span data-en="[Add CTF profile / ranks]" data-ar="[أضف ملف CTF / ترتيب]">[Add CTF profile / ranks]</span></div>
+                  <div class="trust-item"><span class="badge">GITHUB</span><span data-en="[Add public repos]" data-ar="[أضف مستودعات عامة]">[Add public repos]</span></div>
                 </div>
-                <p class="placeholder-note">
-                  // Replace placeholders with verifiable links before going
-                  live.
-                </p>
+                <p class="placeholder-note">// Replace placeholders with verifiable links before going live.</p>
               </div>
             </div>
           </div>
@@ -418,229 +185,75 @@
       <section id="services">
         <div class="container">
           <div class="section-head">
-            <div class="eyebrow" data-en="services" data-ar="الخدمات">
-              services
-            </div>
+            <div class="eyebrow" data-en="services" data-ar="الخدمات">services</div>
             <h2 data-en="What I do" data-ar="اللي بعمله">What I do</h2>
-            <p
-              class="lead"
-              data-en="Scoped, authorized engagements with clear deliverables. No grey areas."
-              data-ar="مهام محددة النطاق ومصرّح بها، بمخرجات واضحة. مفيش مناطق رمادية."
-            >
-              Scoped, authorized engagements with clear deliverables. No grey
-              areas.
+            <p class="lead" data-en="Scoped, authorized engagements with clear deliverables. No grey areas." data-ar="مهام محددة النطاق ومصرّح بها، بمخرجات واضحة. مفيش مناطق رمادية.">
+              Scoped, authorized engagements with clear deliverables. No grey areas.
             </p>
           </div>
           <div class="grid-2">
             <div class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
                 </svg>
               </div>
-              <h3 data-en="Red Team Engagement" data-ar="مهمة Red Team">
-                Red Team Engagement
-              </h3>
-              <p
-                data-en="Simulated adversary operations against your people, processes, and infrastructure."
-                data-ar="محاكاة عمليات خصم ضد أفرادك وعملياتك وبنيتك التحتية."
-              >
-                Simulated adversary operations against your people, processes,
-                and infrastructure.
-              </p>
+              <h3 data-en="Red Team Engagement" data-ar="مهمة Red Team">Red Team Engagement</h3>
+              <p data-en="Simulated adversary operations against your people, processes, and infrastructure." data-ar="محاكاة عمليات خصم ضد أفرادك وعملياتك وبنيتك التحتية.">Simulated adversary operations against your people, processes, and infrastructure.</p>
               <ul>
-                <li
-                  data-en="Goal-based objectives (not checklist-only)"
-                  data-ar="أهداف مبنية على الهدف (مش قائمة فحص بس)"
-                >
-                  Goal-based objectives (not checklist-only)
-                </li>
-                <li
-                  data-en="Initial access → privilege escalation → objective"
-                  data-ar="وصول أولي → تصعيد صلاحيات → الهدف"
-                >
-                  Initial access → privilege escalation → objective
-                </li>
-                <li
-                  data-en="Debrief session + prioritized remediation"
-                  data-ar="جلسة debrief + إصلاحات مرتبة"
-                >
-                  Debrief session + prioritized remediation
-                </li>
+                <li data-en="Goal-based objectives (not checklist-only)" data-ar="أهداف مبنية على الهدف (مش قائمة فحص بس)">Goal-based objectives (not checklist-only)</li>
+                <li data-en="Initial access → privilege escalation → objective" data-ar="وصول أولي → تصعيد صلاحيات → الهدف">Initial access → privilege escalation → objective</li>
+                <li data-en="Debrief session + prioritized remediation" data-ar="جلسة debrief + إصلاحات مرتبة">Debrief session + prioritized remediation</li>
               </ul>
-              <div class="card-meta">
-                <span>⏱ 2–4 weeks</span><span>📄 Report + PoC</span>
-              </div>
+              <div class="card-meta"><span>⏱ 2–4 weeks</span><span>📄 Report + PoC</span></div>
             </div>
 
             <div class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <rect x="9" y="9" width="6" height="6" />
-                  <path
-                    d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"
-                  />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
                 </svg>
               </div>
-              <h3
-                data-en="IoT Security Assessment"
-                data-ar="تقييم أمن إنترنت الأشياء"
-              >
-                IoT Security Assessment
-              </h3>
-              <p
-                data-en="Hardware, firmware, and protocol-level testing of connected devices."
-                data-ar="اختبار على مستوى الهاردوير والفيرموير والبروتوكولات للأجهزة المتصلة."
-              >
-                Hardware, firmware, and protocol-level testing of connected
-                devices.
-              </p>
+              <h3 data-en="IoT Security Assessment" data-ar="تقييم أمن إنترنت الأشياء">IoT Security Assessment</h3>
+              <p data-en="Hardware, firmware, and protocol-level testing of connected devices." data-ar="اختبار على مستوى الهاردوير والفيرموير والبروتوكولات للأجهزة المتصلة.">Hardware, firmware, and protocol-level testing of connected devices.</p>
               <ul>
-                <li
-                  data-en="Firmware extraction &amp; analysis"
-                  data-ar="استخراج وتحليل الفيرموير"
-                >
-                  Firmware extraction &amp; analysis
-                </li>
-                <li
-                  data-en="UART / JTAG / SPI access review"
-                  data-ar="مراجعة منافذ UART / JTAG / SPI"
-                >
-                  UART / JTAG / SPI access review
-                </li>
-                <li
-                  data-en="BLE / Wi-Fi / MQTT / custom RF protocols"
-                  data-ar="بروتوكولات BLE / Wi-Fi / MQTT / RF مخصصة"
-                >
-                  BLE / Wi-Fi / MQTT / custom RF protocols
-                </li>
+                <li data-en="Firmware extraction &amp; analysis" data-ar="استخراج وتحليل الفيرموير">Firmware extraction &amp; analysis</li>
+                <li data-en="UART / JTAG / SPI access review" data-ar="مراجعة منافذ UART / JTAG / SPI">UART / JTAG / SPI access review</li>
+                <li data-en="BLE / Wi-Fi / MQTT / custom RF protocols" data-ar="بروتوكولات BLE / Wi-Fi / MQTT / RF مخصصة">BLE / Wi-Fi / MQTT / custom RF protocols</li>
               </ul>
-              <div class="card-meta">
-                <span>⏱ 1–3 weeks</span><span>📄 Findings + fixes</span>
-              </div>
+              <div class="card-meta"><span>⏱ 1–3 weeks</span><span>📄 Findings + fixes</span></div>
             </div>
 
             <div class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"
-                  />
-                  <path d="M9 9l6 6M15 9l-6 6" />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3" /><path d="M9 9l6 6M15 9l-6 6" />
                 </svg>
               </div>
-              <h3 data-en="Reverse Engineering" data-ar="الهندسة العكسية">
-                Reverse Engineering
-              </h3>
-              <p
-                data-en="Understand closed-source binaries and firmware to find what's hiding inside."
-                data-ar="فهم الملفات التنفيذية والفيرموير مغلقة المصدر لاكتشاف ما بداخلها."
-              >
-                Understand closed-source binaries and firmware to find what's
-                hiding inside.
-              </p>
+              <h3 data-en="Reverse Engineering" data-ar="الهندسة العكسية">Reverse Engineering</h3>
+              <p data-en="Understand closed-source binaries and firmware to find what's hiding inside." data-ar="فهم الملفات التنفيذية والفيرموير مغلقة المصدر لاكتشاف ما بداخلها.">Understand closed-source binaries and firmware to find what's hiding inside.</p>
               <ul>
-                <li
-                  data-en="Static &amp; dynamic analysis (IDA / Ghidra / Frida)"
-                  data-ar="تحليل ساكن وديناميكي (IDA / Ghidra / Frida)"
-                >
-                  Static &amp; dynamic analysis (IDA / Ghidra / Frida)
-                </li>
-                <li
-                  data-en="Protocol reversing &amp; custom crypto review"
-                  data-ar="هندسة عكسية للبروتوكولات ومراجعة تشفير مخصص"
-                >
-                  Protocol reversing &amp; custom crypto review
-                </li>
-                <li
-                  data-en="Vulnerability research on target binaries"
-                  data-ar="بحث ثغرات في الملفات التنفيذية المستهدفة"
-                >
-                  Vulnerability research on target binaries
-                </li>
+                <li data-en="Static &amp; dynamic analysis (IDA / Ghidra / Frida)" data-ar="تحليل ساكن وديناميكي (IDA / Ghidra / Frida)">Static &amp; dynamic analysis (IDA / Ghidra / Frida)</li>
+                <li data-en="Protocol reversing &amp; custom crypto review" data-ar="هندسة عكسية للبروتوكولات ومراجعة تشفير مخصص">Protocol reversing &amp; custom crypto review</li>
+                <li data-en="Vulnerability research on target binaries" data-ar="بحث ثغرات في الملفات التنفيذية المستهدفة">Vulnerability research on target binaries</li>
               </ul>
-              <div class="card-meta">
-                <span>⏱ Scoped per target</span><span>📄 Analysis notes</span>
-              </div>
+              <div class="card-meta"><span>⏱ Scoped per target</span><span>📄 Analysis notes</span></div>
             </div>
 
             <div class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="M9 12l2 2 4-4" />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" />
                 </svg>
               </div>
-              <h3 data-en="Malware Analysis" data-ar="تحليل البرمجيات الخبيثة">
-                Malware Analysis
-              </h3>
-              <p
-                data-en="Safe, isolated analysis of suspicious samples with actionable detection guidance."
-                data-ar="تحليل آمن ومعزول لعينات مشبوهة مع توصيات كشف قابلة للتنفيذ."
-              >
-                Safe, isolated analysis of suspicious samples with actionable
-                detection guidance.
-              </p>
+              <h3 data-en="Malware Analysis" data-ar="تحليل البرمجيات الخبيثة">Malware Analysis</h3>
+              <p data-en="Safe, isolated analysis of suspicious samples with actionable detection guidance." data-ar="تحليل آمن ومعزول لعينات مشبوهة مع توصيات كشف قابلة للتنفيذ.">Safe, isolated analysis of suspicious samples with actionable detection guidance.</p>
               <ul>
-                <li
-                  data-en="Sandboxed static + dynamic analysis"
-                  data-ar="تحليل ساكن وديناميكي داخل صندوق رمل"
-                >
-                  Sandboxed static + dynamic analysis
-                </li>
-                <li
-                  data-en="IOC extraction &amp; behavior mapping"
-                  data-ar="استخراج مؤشرات الاختراق ورسم السلوك"
-                >
-                  IOC extraction &amp; behavior mapping
-                </li>
-                <li
-                  data-en="Detection &amp; mitigation recommendations"
-                  data-ar="توصيات كشف وتخفيف"
-                >
-                  Detection &amp; mitigation recommendations
-                </li>
+                <li data-en="Sandboxed static + dynamic analysis" data-ar="تحليل ساكن وديناميكي داخل صندوق رمل">Sandboxed static + dynamic analysis</li>
+                <li data-en="IOC extraction &amp; behavior mapping" data-ar="استخراج مؤشرات الاختراق ورسم السلوك">IOC extraction &amp; behavior mapping</li>
+                <li data-en="Detection &amp; mitigation recommendations" data-ar="توصيات كشف وتخفيف">Detection &amp; mitigation recommendations</li>
               </ul>
-              <div class="card-meta">
-                <span>⏱ 3–10 days</span><span>📄 IOCs + report</span>
-              </div>
+              <div class="card-meta"><span>⏱ 3–10 days</span><span>📄 IOCs + report</span></div>
             </div>
           </div>
         </div>
@@ -650,22 +263,10 @@
       <section id="projects">
         <div class="container">
           <div class="section-head">
-            <div class="eyebrow" data-en="projects" data-ar="المشاريع">
-              projects
-            </div>
-            <h2
-              data-en="Selected work &amp; labs"
-              data-ar="أعمال ومعامل مختارة"
-            >
-              Selected work &amp; labs
-            </h2>
-            <p
-              class="lead"
-              data-en="Case studies and lab projects. Client data is always redacted or anonymized."
-              data-ar="دراسات حالة ومشاريع معملية. بيانات العملاء دائمًا محذوفة أو مجهولة."
-            >
-              Case studies and lab projects. Client data is always redacted or
-              anonymized.
+            <div class="eyebrow" data-en="projects" data-ar="المشاريع">projects</div>
+            <h2 data-en="Selected work &amp; labs" data-ar="أعمال ومعامل مختارة">Selected work &amp; labs</h2>
+            <p class="lead" data-en="Case studies and lab projects. Client data is always redacted or anonymized." data-ar="دراسات حالة ومشاريع معملية. بيانات العملاء دائمًا محذوفة أو مجهولة.">
+              Case studies and lab projects. Client data is always redacted or anonymized.
             </p>
           </div>
 
@@ -676,63 +277,25 @@
                 <div>
                   <div class="project-title-row">
                     <h3>RootforgeCTF</h3>
-                    <span
-                      class="project-badge badge-live"
-                      data-en="Live"
-                      data-ar="متاح"
-                      >Live</span
-                    >
+                    <span class="project-badge badge-live" data-en="Live" data-ar="متاح">Live</span>
                   </div>
-                  <p
-                    data-en="A hands-on CTF platform focused on realistic offensive security challenges — web, IoT, reverse engineering, and forensics. Built to sharpen practical skills and share the tradecraft I love."
-                    data-ar="منصة CTF عملية بتركيز على تحديات أمن هجومي واقعية — ويب، إنترنت أشياء، هندسة عكسية، وتحليل جنائي. مبنية لصقل المهارات العملية ومشاركة المعرفة."
-                  >
-                    A hands-on CTF platform focused on realistic offensive
-                    security challenges — web, IoT, reverse engineering, and
-                    forensics. Built to sharpen practical skills and share the
-                    tradecraft I love.
+                  <p data-en="A hands-on CTF platform focused on realistic offensive security challenges — web, IoT, reverse engineering, and forensics. Built to sharpen practical skills and share the tradecraft I love." data-ar="منصة CTF عملية بتركيز على تحديات أمن هجومي واقعية — ويب، إنترنت أشياء، هندسة عكسية، وتحليل جنائي. مبنية لصقل المهارات العملية ومشاركة المعرفة.">
+                    A hands-on CTF platform focused on realistic offensive security challenges — web, IoT, reverse engineering, and forensics. Built to sharpen practical skills and share the tradecraft I love.
                   </p>
                   <div class="project-tags">
-                    <span>CTF</span><span>Platform</span
-                    ><span>Offensive Security</span><span>Learning</span>
+                    <span>CTF</span><span>Platform</span><span>Offensive Security</span><span>Learning</span>
                   </div>
                   <div class="hero-cta" style="margin-top: 20px">
-                    <a
-                      href="https://0xsp4rrow.github.io/RootforgeCTF/"
-                      target="_blank"
-                      rel="noopener"
-                      class="btn btn-primary"
-                      data-en="Visit RootforgeCTF →"
-                      data-ar="زيارة RootforgeCTF →"
-                      >Visit RootforgeCTF →</a
-                    >
+                    <a href="https://0xsp4rrow.github.io/RootforgeCTF/" target="_blank" rel="noopener" class="btn btn-primary" data-en="Visit RootforgeCTF →" data-ar="زيارة RootforgeCTF →">Visit RootforgeCTF →</a>
                   </div>
-                  <p class="notify-note">
-                    // Live now — try the challenges and let me know what you
-                    think.
-                  </p>
+                  <p class="notify-note">// Live now — try the challenges and let me know what you think.</p>
                 </div>
                 <div class="ctf-visual" aria-hidden="true" dir="ltr">
-                  <div>
-                    <span class="k">name</span>
-                    <span class="v">RootforgeCTF</span>
-                  </div>
-                  <div>
-                    <span class="k">status</span>
-                    <span class="v">live</span>
-                  </div>
-                  <div>
-                    <span class="k">categories</span>
-                    <span class="v">[web, iot, re, forensics]</span>
-                  </div>
-                  <div>
-                    <span class="k">build</span>
-                    <span class="v">■■■■■■■■■■ 100%</span>
-                  </div>
-                  <div>
-                    <span class="k">url</span>
-                    <span class="v">0xsp4rrow.github.io/RootforgeCTF/</span>
-                  </div>
+                  <div><span class="k">name</span> <span class="v">RootforgeCTF</span></div>
+                  <div><span class="k">status</span> <span class="v">live</span></div>
+                  <div><span class="k">categories</span> <span class="v">[web, iot, re, forensics]</span></div>
+                  <div><span class="k">build</span> <span class="v">■■■■■■■■■■ 100%</span></div>
+                  <div><span class="k">url</span> <span class="v">0xsp4rrow.github.io/RootforgeCTF/</span></div>
                 </div>
               </div>
             </div>
@@ -740,133 +303,60 @@
             <!-- Keylogger — Educational Research -->
             <div class="project-card keylogger-card">
               <div class="project-top">
-                <span
-                  class="project-badge badge-research"
-                  data-en="Educational Research"
-                  data-ar="بحث تعليمي"
-                  >Educational Research</span
-                >
+                <span class="project-badge badge-research" data-en="Educational Research" data-ar="بحث تعليمي">Educational Research</span>
               </div>
-              <h3
-                data-en="Keylogger (Educational Research)"
-                data-ar="Keylogger (بحث تعليمي)"
-              >
-                Keylogger (Educational Research)
-              </h3>
-              <p
-                data-en="A Python-based keylogger built <strong>strictly for learning</strong> how input-capture malware works — so defenders can detect and stop it. Developed and executed only in an isolated VM lab. This is a research case study covering implementation patterns, detection signatures, and mitigation guidance — <strong>no runnable code is distributed</strong>."
-                data-ar="Keylogger بلغة Python مبني <strong>للتعلّم فقط</strong> لفهم كيفية عمل برمجيات التقاط الإدخال — حتى يستطيع المدافعون كشفها وإيقافها. تم تطويره وتشغيله فقط في معمل VM معزول. هذه دراسة حالة بحثية تغطي أنماط التنفيذ وتوقيعات الكشف وإرشادات التخفيف — <strong>لا يتم توزيع أي كود قابل للتشغيل</strong>."
-              >
-                A Python-based keylogger built
-                <strong>strictly for learning</strong> how input-capture malware
-                works — so defenders can detect and stop it. Developed and
-                executed only in an isolated VM lab. This is a research case
-                study covering implementation patterns, detection signatures,
-                and mitigation guidance —
-                <strong>no runnable code is distributed</strong>.
+              <h3 data-en="Keylogger (Educational Research)" data-ar="Keylogger (بحث تعليمي)">Keylogger (Educational Research)</h3>
+              <p data-en="A Python-based keylogger built <strong>strictly for learning</strong> how input-capture malware works — so defenders can detect and stop it. Developed and executed only in an isolated VM lab. This is a research case study covering implementation patterns, detection signatures, and mitigation guidance — <strong>no runnable code is distributed</strong>." data-ar="Keylogger بلغة Python مبني <strong>للتعلّم فقط</strong> لفهم كيفية عمل برمجيات التقاط الإدخال — حتى يستطيع المدافعون كشفها وإيقافها. تم تطويره وتشغيله فقط في معمل VM معزول. هذه دراسة حالة بحثية تغطي أنماط التنفيذ وتوقيعات الكشف وإرشادات التخفيف — <strong>لا يتم توزيع أي كود قابل للتشغيل</strong>.">
+                A Python-based keylogger built <strong>strictly for learning</strong> how input-capture malware works — so defenders can detect and stop it. Developed and executed only in an isolated VM lab. This is a research case study covering implementation patterns, detection signatures, and mitigation guidance — <strong>no runnable code is distributed</strong>.
               </p>
               <div class="warning-note">
                 <span aria-hidden="true">⚠</span>
-                <span
-                  data-en="Educational purposes only — isolated lab environment — no code distributed"
-                  data-ar="لأغراض تعليمية فقط — بيئة معمل معزولة — لا يتم توزيع أي كود"
-                  >Educational purposes only — isolated lab environment — no
-                  code distributed</span
-                >
+                <span data-en="Educational purposes only — isolated lab environment — no code distributed" data-ar="لأغراض تعليمية فقط — بيئة معمل معزولة — لا يتم توزيع أي كود">Educational purposes only — isolated lab environment — no code distributed</span>
               </div>
               <div class="project-tags">
-                <span>Python</span><span>Malware Research</span
-                ><span>Isolated Lab</span><span>Detection</span>
+                <span>Python</span><span>Malware Research</span><span>Isolated Lab</span><span>Detection</span>
               </div>
             </div>
 
             <!-- IoT -->
             <div class="project-card">
               <div class="project-top">
-                <span
-                  class="project-badge badge-lab"
-                  data-en="Case Study"
-                  data-ar="دراسة حالة"
-                  >Case Study</span
-                >
+                <span class="project-badge badge-lab" data-en="Case Study" data-ar="دراسة حالة">Case Study</span>
               </div>
-              <h3
-                data-en="IoT Firmware Assessment (Lab)"
-                data-ar="تقييم فيرموير IoT (معمل)"
-              >
-                IoT Firmware Assessment (Lab)
-              </h3>
-              <p
-                data-en="Extracted and analyzed firmware from a consumer IP camera in an isolated lab: UART access, filesystem review, hardcoded credentials, and an unauthenticated command endpoint."
-                data-ar="استخراج وتحليل فيرموير كاميرا IP استهلاكية في معمل معزول: منفذ UART، مراجعة نظام الملفات، بيانات اعتماد مضمّنة، ونقطة أوامر بدون مصادقة."
-              >
-                Extracted and analyzed firmware from a consumer IP camera in an
-                isolated lab: UART access, filesystem review, hardcoded
-                credentials, and an unauthenticated command endpoint.
+              <h3 data-en="IoT Firmware Assessment (Lab)" data-ar="تقييم فيرموير IoT (معمل)">IoT Firmware Assessment (Lab)</h3>
+              <p data-en="Extracted and analyzed firmware from a consumer IP camera in an isolated lab: UART access, filesystem review, hardcoded credentials, and an unauthenticated command endpoint." data-ar="استخراج وتحليل فيرموير كاميرا IP استهلاكية في معمل معزول: منفذ UART، مراجعة نظام الملفات، بيانات اعتماد مضمّنة، ونقطة أوامر بدون مصادقة.">
+                Extracted and analyzed firmware from a consumer IP camera in an isolated lab: UART access, filesystem review, hardcoded credentials, and an unauthenticated command endpoint.
               </p>
               <div class="project-tags">
-                <span>IoT</span><span>Firmware</span><span>UART</span
-                ><span>Binwalk</span>
+                <span>IoT</span><span>Firmware</span><span>UART</span><span>Binwalk</span>
               </div>
             </div>
 
             <!-- AD Lab -->
             <div class="project-card">
               <div class="project-top">
-                <span
-                  class="project-badge badge-lab"
-                  data-en="Case Study"
-                  data-ar="دراسة حالة"
-                  >Case Study</span
-                >
+                <span class="project-badge badge-lab" data-en="Case Study" data-ar="دراسة حالة">Case Study</span>
               </div>
-              <h3
-                data-en="Active Directory Red Team Lab"
-                data-ar="معمل Red Team على Active Directory"
-              >
-                Active Directory Red Team Lab
-              </h3>
-              <p
-                data-en="Built a multi-host AD environment to practice initial access, lateral movement, and privilege escalation paths — with full attack-path mapping and defensive recommendations."
-                data-ar="بناء بيئة AD متعددة الأجهزة للتدرّب على الوصول الأولي، والحركة الجانبية، ومسارات تصعيد الصلاحيات — مع رسم كامل لمسار الهجوم وتوصيات دفاعية."
-              >
-                Built a multi-host AD environment to practice initial access,
-                lateral movement, and privilege escalation paths — with full
-                attack-path mapping and defensive recommendations.
+              <h3 data-en="Active Directory Red Team Lab" data-ar="معمل Red Team على Active Directory">Active Directory Red Team Lab</h3>
+              <p data-en="Built a multi-host AD environment to practice initial access, lateral movement, and privilege escalation paths — with full attack-path mapping and defensive recommendations." data-ar="بناء بيئة AD متعددة الأجهزة للتدرّب على الوصول الأولي، والحركة الجانبية، ومسارات تصعيد الصلاحيات — مع رسم كامل لمسار الهجوم وتوصيات دفاعية.">
+                Built a multi-host AD environment to practice initial access, lateral movement, and privilege escalation paths — with full attack-path mapping and defensive recommendations.
               </p>
               <div class="project-tags">
-                <span>Red Team</span><span>AD</span
-                ><span>Privilege Escalation</span>
+                <span>Red Team</span><span>AD</span><span>Privilege Escalation</span>
               </div>
             </div>
 
             <!-- Malware workflow -->
             <div class="project-card">
               <div class="project-top">
-                <span
-                  class="project-badge badge-lab"
-                  data-en="Write-up"
-                  data-ar="مقال"
-                  >Write-up</span
-                >
+                <span class="project-badge badge-lab" data-en="Write-up" data-ar="مقال">Write-up</span>
               </div>
-              <h3
-                data-en="Safe Malware Analysis Workflow"
-                data-ar="سير عمل آمن لتحليل البرمجيات الخبيثة"
-              >
-                Safe Malware Analysis Workflow
-              </h3>
-              <p
-                data-en="A documented, repeatable workflow for analyzing suspicious samples in an isolated environment — from initial triage to IOC extraction and detection guidance."
-                data-ar="سير عمل موثّق وقابل للتكرار لتحليل عينات مشبوهة في بيئة معزولة — من الفرز الأولي إلى استخراج مؤشرات الاختراق وتوصيات الكشف."
-              >
-                A documented, repeatable workflow for analyzing suspicious
-                samples in an isolated environment — from initial triage to IOC
-                extraction and detection guidance.
+              <h3 data-en="Safe Malware Analysis Workflow" data-ar="سير عمل آمن لتحليل البرمجيات الخبيثة">Safe Malware Analysis Workflow</h3>
+              <p data-en="A documented, repeatable workflow for analyzing suspicious samples in an isolated environment — from initial triage to IOC extraction and detection guidance." data-ar="سير عمل موثّق وقابل للتكرار لتحليل عينات مشبوهة في بيئة معزولة — من الفرز الأولي إلى استخراج مؤشرات الاختراق وتوصيات الكشف.">
+                A documented, repeatable workflow for analyzing suspicious samples in an isolated environment — from initial triage to IOC extraction and detection guidance.
               </p>
               <div class="project-tags">
-                <span>Malware Analysis</span><span>IOCs</span
-                ><span>Sandbox</span>
+                <span>Malware Analysis</span><span>IOCs</span><span>Sandbox</span>
               </div>
             </div>
           </div>
@@ -877,75 +367,29 @@
       <section id="writeups">
         <div class="container">
           <div class="section-head">
-            <div class="eyebrow" data-en="write-ups" data-ar="مقالات">
-              write-ups
-            </div>
-            <h2 data-en="Notes from the field" data-ar="ملاحظات من الميدان">
-              Notes from the field
-            </h2>
-            <p
-              class="lead"
-              data-en="Educational content and lab write-ups. All samples and targets are handled in isolated environments."
-              data-ar="محتوى تعليمي ومقالات معملية. كل العينات والأهداف تتعامل داخل بيئات معزولة."
-            >
-              Educational content and lab write-ups. All samples and targets are
-              handled in isolated environments.
+            <div class="eyebrow" data-en="write-ups" data-ar="مقالات">write-ups</div>
+            <h2 data-en="Notes from the field" data-ar="ملاحظات من الميدان">Notes from the field</h2>
+            <p class="lead" data-en="Educational content and lab write-ups. All samples and targets are handled in isolated environments." data-ar="محتوى تعليمي ومقالات معملية. كل العينات والأهداف تتعامل داخل بيئات معزولة.">
+              Educational content and lab write-ups. All samples and targets are handled in isolated environments.
             </p>
           </div>
           <div class="grid-3">
             <a href="#" class="writeup-card">
-              <div class="writeup-meta">
-                <span>IoT</span><span>·</span><span>8 min read</span>
-              </div>
-              <h3
-                data-en="IoT Firmware Extraction — A Practical Guide"
-                data-ar="استخراج فيرموير IoT — دليل عملي"
-              >
-                IoT Firmware Extraction — A Practical Guide
-              </h3>
-              <p
-                data-en="From dumping flash to unpacking a rootfs and finding the interesting bits."
-                data-ar="من تفريغ الفلاش إلى فك حزمة rootfs والعثور على الأجزاء المهمة."
-              >
-                From dumping flash to unpacking a rootfs and finding the
-                interesting bits.
-              </p>
+              <div class="writeup-meta"><span>IoT</span><span>·</span><span>8 min read</span></div>
+              <h3 data-en="IoT Firmware Extraction — A Practical Guide" data-ar="استخراج فيرموير IoT — دليل عملي">IoT Firmware Extraction — A Practical Guide</h3>
+              <p data-en="From dumping flash to unpacking a rootfs and finding the interesting bits." data-ar="من تفريغ الفلاش إلى فك حزمة rootfs والعثور على الأجزاء المهمة.">From dumping flash to unpacking a rootfs and finding the interesting bits.</p>
               <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
             </a>
             <a href="#" class="writeup-card">
-              <div class="writeup-meta">
-                <span>Reverse Engineering</span><span>·</span
-                ><span>10 min read</span>
-              </div>
-              <h3
-                data-en="Reverse Engineering a Crackme"
-                data-ar="هندسة عكسية لـ Crackme"
-              >
-                Reverse Engineering a Crackme
-              </h3>
-              <p
-                data-en="Static + dynamic approach to solving a simple crackme with Ghidra and GDB."
-                data-ar="منهج ساكن + ديناميكي لحل crackme بسيط باستخدام Ghidra و GDB."
-              >
-                Static + dynamic approach to solving a simple crackme with
-                Ghidra and GDB.
-              </p>
+              <div class="writeup-meta"><span>Reverse Engineering</span><span>·</span><span>10 min read</span></div>
+              <h3 data-en="Reverse Engineering a Crackme" data-ar="هندسة عكسية لـ Crackme">Reverse Engineering a Crackme</h3>
+              <p data-en="Static + dynamic approach to solving a simple crackme with Ghidra and GDB." data-ar="منهج ساكن + ديناميكي لحل crackme بسيط باستخدام Ghidra و GDB.">Static + dynamic approach to solving a simple crackme with Ghidra and GDB.</p>
               <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
             </a>
             <a href="#" class="writeup-card">
-              <div class="writeup-meta">
-                <span>Red Team</span><span>·</span><span>12 min read</span>
-              </div>
-              <h3 data-en="Building a Home AD Lab" data-ar="بناء معمل AD منزلي">
-                Building a Home AD Lab
-              </h3>
-              <p
-                data-en="Setting up a realistic Active Directory environment for offensive practice."
-                data-ar="إعداد بيئة Active Directory واقعية للتدرّب الهجومي."
-              >
-                Setting up a realistic Active Directory environment for
-                offensive practice.
-              </p>
+              <div class="writeup-meta"><span>Red Team</span><span>·</span><span>12 min read</span></div>
+              <h3 data-en="Building a Home AD Lab" data-ar="بناء معمل AD منزلي">Building a Home AD Lab</h3>
+              <p data-en="Setting up a realistic Active Directory environment for offensive practice." data-ar="إعداد بيئة Active Directory واقعية للتدرّب الهجومي.">Setting up a realistic Active Directory environment for offensive practice.</p>
               <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
             </a>
           </div>
@@ -956,83 +400,36 @@
       <section id="how">
         <div class="container">
           <div class="section-head">
-            <div class="eyebrow" data-en="process" data-ar="المنهجية">
-              process
-            </div>
+            <div class="eyebrow" data-en="process" data-ar="المنهجية">process</div>
             <h2 data-en="How I work" data-ar="كيف أعمل">How I work</h2>
-            <p
-              class="lead"
-              data-en="A predictable, documented process — so you always know what's happening and why."
-              data-ar="عملية متوقعة وموثّقة — بحيث تعرف دائمًا ماذا يحدث ولماذا."
-            >
-              A predictable, documented process — so you always know what's
-              happening and why.
+            <p class="lead" data-en="A predictable, documented process — so you always know what's happening and why." data-ar="عملية متوقعة وموثّقة — بحيث تعرف دائمًا ماذا يحدث ولماذا.">
+              A predictable, documented process — so you always know what's happening and why.
             </p>
           </div>
           <div class="steps">
             <div class="step">
-              <h3 data-en="Authorization &amp; Scope" data-ar="التصريح والنطاق">
-                Authorization &amp; Scope
-              </h3>
-              <p
-                data-en="Written authorization, defined targets, and a signed Rules of Engagement before any testing begins."
-                data-ar="تصريح مكتوب، أهداف محددة، وRules of Engagement موقّعة قبل بدء أي اختبار."
-              >
-                Written authorization, defined targets, and a signed Rules of
-                Engagement before any testing begins.
-              </p>
+              <h3 data-en="Authorization &amp; Scope" data-ar="التصريح والنطاق">Authorization &amp; Scope</h3>
+              <p data-en="Written authorization, defined targets, and a signed Rules of Engagement before any testing begins." data-ar="تصريح مكتوب، أهداف محددة، وRules of Engagement موقّعة قبل بدء أي اختبار.">Written authorization, defined targets, and a signed Rules of Engagement before any testing begins.</p>
             </div>
             <div class="step">
-              <h3 data-en="Recon &amp; Planning" data-ar="الاستطلاع والتخطيط">
-                Recon &amp; Planning
-              </h3>
-              <p
-                data-en="Passive and active reconnaissance to map the attack surface and prioritize high-value paths."
-                data-ar="استطلاع سلبي ونشط لرسم سطح الهجوم وترتيب المسارات عالية القيمة."
-              >
-                Passive and active reconnaissance to map the attack surface and
-                prioritize high-value paths.
-              </p>
+              <h3 data-en="Recon &amp; Planning" data-ar="الاستطلاع والتخطيط">Recon &amp; Planning</h3>
+              <p data-en="Passive and active reconnaissance to map the attack surface and prioritize high-value paths." data-ar="استطلاع سلبي ونشط لرسم سطح الهجوم وترتيب المسارات عالية القيمة.">Passive and active reconnaissance to map the attack surface and prioritize high-value paths.</p>
             </div>
             <div class="step">
               <h3 data-en="Testing" data-ar="الاختبار">Testing</h3>
-              <p
-                data-en="Manual, methodology-driven testing with clear evidence capture. No noisy, unverified scanning."
-                data-ar="اختبار يدوي قائم على منهجية مع توثيق واضح للأدلة. لا فحص صاخب وغير موثّق."
-              >
-                Manual, methodology-driven testing with clear evidence capture.
-                No noisy, unverified scanning.
-              </p>
+              <p data-en="Manual, methodology-driven testing with clear evidence capture. No noisy, unverified scanning." data-ar="اختبار يدوي قائم على منهجية مع توثيق واضح للأدلة. لا فحص صاخب وغير موثّق.">Manual, methodology-driven testing with clear evidence capture. No noisy, unverified scanning.</p>
             </div>
             <div class="step">
               <h3 data-en="Reporting" data-ar="التقرير">Reporting</h3>
-              <p
-                data-en="Findings prioritized by business impact, with reproducible PoCs and concrete remediation steps."
-                data-ar="نتائج مرتبة حسب الأثر على العمل، مع PoCs قابلة للتكرار وخطوات إصلاح ملموسة."
-              >
-                Findings prioritized by business impact, with reproducible PoCs
-                and concrete remediation steps.
-              </p>
+              <p data-en="Findings prioritized by business impact, with reproducible PoCs and concrete remediation steps." data-ar="نتائج مرتبة حسب الأثر على العمل، مع PoCs قابلة للتكرار وخطوات إصلاح ملموسة.">Findings prioritized by business impact, with reproducible PoCs and concrete remediation steps.</p>
             </div>
             <div class="step">
               <h3 data-en="Debrief" data-ar="جلسة الشرح">Debrief</h3>
-              <p
-                data-en="A walkthrough session with your team so findings are understood — not just filed away."
-                data-ar="جلسة شرح مع فريقك بحيث النتائج تُفهم — مش بس تُحفظ في ملف."
-              >
-                A walkthrough session with your team so findings are understood
-                — not just filed away.
-              </p>
+              <p data-en="A walkthrough session with your team so findings are understood — not just filed away." data-ar="جلسة شرح مع فريقك بحيث النتائج تُفهم — مش بس تُحفظ في ملف.">A walkthrough session with your team so findings are understood — not just filed away.</p>
             </div>
             <div class="step">
               <h3 data-en="Retest" data-ar="إعادة الاختبار">Retest</h3>
-              <p
-                data-en="Verify fixes after remediation and issue a clean retest report on request."
-                data-ar="التحقق من الإصلاحات بعد المعالجة وإصدار تقرير إعادة اختبار نظيف عند الطلب."
-              >
-                Verify fixes after remediation and issue a clean retest report
-                on request.
-              </p>
+              <p data-en="Verify fixes after remediation and issue a clean retest report on request." data-ar="التحقق من الإصلاحات بعد المعالجة وإصدار تقرير إعادة اختبار نظيف عند الطلب.">Verify fixes after remediation and issue a clean retest report on request.</p>
             </div>
           </div>
         </div>
@@ -1042,106 +439,26 @@
       <section id="ethics">
         <div class="container">
           <div class="section-head">
-            <div
-              class="eyebrow"
-              data-en="ethics &amp; legal"
-              data-ar="الأخلاقيات والقانون"
-            >
-              ethics &amp; legal
-            </div>
-            <h2
-              data-en="Ethics &amp; Legal Policy"
-              data-ar="سياسة الأخلاقيات والقانون"
-            >
-              Ethics &amp; Legal Policy
-            </h2>
-            <p
-              class="lead"
-              data-en="Security work only matters if it's done responsibly. These rules are non-negotiable."
-              data-ar="العمل الأمني ليه قيمة فقط لو اتعمل بمسؤولية. القواعد دي غير قابلة للتفاوض."
-            >
-              Security work only matters if it's done responsibly. These rules
-              are non-negotiable.
+            <div class="eyebrow" data-en="ethics &amp; legal" data-ar="الأخلاقيات والقانون">ethics &amp; legal</div>
+            <h2 data-en="Ethics &amp; Legal Policy" data-ar="سياسة الأخلاقيات والقانون">Ethics &amp; Legal Policy</h2>
+            <p class="lead" data-en="Security work only matters if it's done responsibly. These rules are non-negotiable." data-ar="العمل الأمني ليه قيمة فقط لو اتعمل بمسؤولية. القواعد دي غير قابلة للتفاوض.">
+              Security work only matters if it's done responsibly. These rules are non-negotiable.
             </p>
           </div>
           <div class="ethics">
             <h3>
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
-              <span
-                data-en="Non-negotiable rules"
-                data-ar="قواعد غير قابلة للتفاوض"
-                >Non-negotiable rules</span
-              >
+              <span data-en="Non-negotiable rules" data-ar="قواعد غير قابلة للتفاوض">Non-negotiable rules</span>
             </h3>
             <ul class="ethics-list">
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="No testing without explicit, written authorization from the asset owner."
-                  data-ar="لا اختبار بدون تصريح مكتوب وصريح من مالك الأصل."
-                  >No testing without explicit, written authorization from the
-                  asset owner.</span
-                >
-              </li>
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="All educational projects, malware analysis, and reverse engineering happen in isolated lab environments — never on production or third-party systems."
-                  data-ar="كل المشاريع التعليمية وتحليل البرمجيات الخبيثة والهندسة العكسية تتم في بيئات معملية معزولة — أبدًا على أنظمة إنتاج أو أنظمة طرف ثالث."
-                  >All educational projects, malware analysis, and reverse
-                  engineering happen in isolated lab environments — never on
-                  production or third-party systems.</span
-                >
-              </li>
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="I do not accept engagements against systems I do not own or have documented permission to test."
-                  data-ar="لا أقبل مهام ضد أنظمة لا أملكها أو ليس لدي إذن موثّق باختبارها."
-                  >I do not accept engagements against systems I do not own or
-                  have documented permission to test.</span
-                >
-              </li>
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="Client data, findings, and reports are confidential by default."
-                  data-ar="بيانات العملاء والنتائج والتقارير سرية بشكل افتراضي."
-                  >Client data, findings, and reports are confidential by
-                  default.</span
-                >
-              </li>
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="No distribution of malicious tooling for real-world abuse. Educational content is clearly labeled and shared responsibly."
-                  data-ar="لا توزيع لأدوات خبيثة لإساءة استخدام في الواقع. المحتوى التعليمي موسوم بوضوح ويُشارك بمسؤولية."
-                  >No distribution of malicious tooling for real-world abuse.
-                  Educational content is clearly labeled and shared
-                  responsibly.</span
-                >
-              </li>
-              <li>
-                <span class="check">✓</span
-                ><span
-                  data-en="Vulnerabilities discovered outside an engagement will be reported responsibly to the owner."
-                  data-ar="الثغرات المكتشفة خارج أي مهمة سيتم الإبلاغ عنها بمسؤولية للمالك."
-                  >Vulnerabilities discovered outside an engagement will be
-                  reported responsibly to the owner.</span
-                >
-              </li>
+              <li><span class="check">✓</span><span data-en="No testing without explicit, written authorization from the asset owner." data-ar="لا اختبار بدون تصريح مكتوب وصريح من مالك الأصل.">No testing without explicit, written authorization from the asset owner.</span></li>
+              <li><span class="check">✓</span><span data-en="All educational projects, malware analysis, and reverse engineering happen in isolated lab environments — never on production or third-party systems." data-ar="كل المشاريع التعليمية وتحليل البرمجيات الخبيثة والهندسة العكسية تتم في بيئات معملية معزولة — أبدًا على أنظمة إنتاج أو أنظمة طرف ثالث.">All educational projects, malware analysis, and reverse engineering happen in isolated lab environments — never on production or third-party systems.</span></li>
+              <li><span class="check">✓</span><span data-en="I do not accept engagements against systems I do not own or have documented permission to test." data-ar="لا أقبل مهام ضد أنظمة لا أملكها أو ليس لدي إذن موثّق باختبارها.">I do not accept engagements against systems I do not own or have documented permission to test.</span></li>
+              <li><span class="check">✓</span><span data-en="Client data, findings, and reports are confidential by default." data-ar="بيانات العملاء والنتائج والتقارير سرية بشكل افتراضي.">Client data, findings, and reports are confidential by default.</span></li>
+              <li><span class="check">✓</span><span data-en="No distribution of malicious tooling for real-world abuse. Educational content is clearly labeled and shared responsibly." data-ar="لا توزيع لأدوات خبيثة لإساءة استخدام في الواقع. المحتوى التعليمي موسوم بوضوح ويُشارك بمسؤولية.">No distribution of malicious tooling for real-world abuse. Educational content is clearly labeled and shared responsibly.</span></li>
+              <li><span class="check">✓</span><span data-en="Vulnerabilities discovered outside an engagement will be reported responsibly to the owner." data-ar="الثغرات المكتشفة خارج أي مهمة سيتم الإبلاغ عنها بمسؤولية للمالك.">Vulnerabilities discovered outside an engagement will be reported responsibly to the owner.</span></li>
             </ul>
           </div>
         </div>
@@ -1153,44 +470,110 @@
           <div class="section-head">
             <div class="eyebrow" data-en="contact" data-ar="تواصل">contact</div>
             <h2 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h2>
-            <p
-              class="lead"
-              data-en="Tell me about your scope and timeline. I usually respond within 48 hours."
-              data-ar="احكيلي عن النطاق والجدول الزمني. عادةً برد خلال 48 ساعة."
-            >
-              Tell me about your scope and timeline. I usually respond within 48
-              hours.
+            <p class="lead" data-en="Tell me about your scope and timeline. I usually respond within 48 hours." data-ar="احكيلي عن النطاق والجدول الزمني. عادةً برد خلال 48 ساعة.">
+              Tell me about your scope and timeline. I usually respond within 48 hours.
             </p>
           </div>
           <div class="contact-grid">
             <div class="contact-card">
-              <h3
-                style="margin-bottom: 8px"
-                data-en="Direct contact"
-                data-ar="تواصل مباشر"
-              >
-                Direct contact
-              </h3>
-              <p
-                style="color: var(--text-dim); font-size: 0.92rem"
-                data-en="Prefer email? Reach out directly — include a brief scope and timeline."
-                data-ar="تفضّل الإيميل؟ تواصل مباشرة — اذكر النطاق والجدول الزمني بإيجاز."
-              >
-                Prefer email? Reach out directly — include a brief scope and
-                timeline.
+              <h3 style="margin-bottom: 8px" data-en="Direct contact" data-ar="تواصل مباشر">Direct contact</h3>
+              <p style="color: var(--text-dim); font-size: 0.92rem" data-en="Prefer email? Reach out directly — include a brief scope and timeline." data-ar="تفضّل الإيميل؟ تواصل مباشرة — اذكر النطاق والجدول الزمني بإيجاز.">
+                Prefer email? Reach out directly — include a brief scope and timeline.
               </p>
               <div class="contact-info">
                 <div class="contact-row">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                   
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 6l-10 7L2 6" />
+                  </svg>
+                  <div>
+                    <span class="label" data-en="Email" data-ar="البريد">Email</span>
+                    <a href="mailto:0xsparrow.exe@gmail.com">0xsparrow.exe@gmail.com</a>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77 5.44 5.44 0 003.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                  </svg>
+                  <div>
+                    <span class="label">GitHub</span>
+                    <a href="https://github.com/0xsp4rrow" target="_blank" rel="noopener">github.com/0xsp4rrow</a>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z" />
+                  </svg>
+                  <div>
+                    <span class="label" data-en="Status" data-ar="الحالة">Status</span>
+                    <span style="color: var(--accent)" data-en="● Available — authorized engagements only" data-ar="● متاح — مهام مصرّح بها فقط">● Available — authorized engagements only</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <h3 style="margin-bottom: 16px" data-en="Send a message" data-ar="أرسل رسالة">Send a message</h3>
+              <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="field">
+                  <label for="name" data-en="Name" data-ar="الاسم">Name</label>
+                  <input type="text" id="name" name="name" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="email" data-en="Email" data-ar="البريد">Email</label>
+                  <input type="email" id="email" name="email" required autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="message" data-en="Message" data-ar="الرسالة">Message</label>
+                  <textarea id="message" name="message" required placeholder="Scope, targets (high level), timeline, and any compliance constraints…"></textarea>
+                </div>
+                <div class="honeypot" aria-hidden="true">
+                  <label>Don't fill: <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+                </div>
+                <button type="submit" class="btn btn-primary" data-en="Send message →" data-ar="أرسل →">Send message →</button>
+                <p class="form-note">// By contacting me you agree to the Ethics &amp; Legal Policy above. No unauthorized work.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand"><span class="brand-dot">▸</span>sparrow<span class="brand-suffix">@sec</span></a>
+            <p data-en="Offensive security specialist — Red Team, IoT, Reverse Engineering, and Malware Analysis. Authorized engagements only." data-ar="متخصص أمن هجومي — Red Team، إنترنت الأشياء، هندسة عكسية، وتحليل برمجيات خبيثة. مهام مصرّح بها فقط.">
+              Offensive security specialist — Red Team, IoT, Reverse Engineering, and Malware Analysis. Authorized engagements only.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Explore" data-ar="استكشف">Explore</h4>
+            <ul>
+              <li><a href="#about" data-en="About" data-ar="عنّي">About</a></li>
+              <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+              <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+              <li><a href="#writeups" data-en="Write-ups" data-ar="مقالات">Write-ups</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Connect" data-ar="تواصل">Connect</h4>
+            <ul>
+              <li><a href="https://github.com/0xsp4rrow" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="mailto:0xsparrow.exe@gmail.com" data-en="Email" data-ar="البريد">Email</a></li>
+              <li><a href="#ethics" data-en="Ethics Policy" data-ar="سياسة الأخلاقيات">Ethics Policy</a></li>
+              <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Sparrow. <span data-en="All rights reserved." data-ar="كل الحقوق محفوظة.">All rights reserved.</span></span>
+          <span>// built with discipline, not templates</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+                                                   </html>
