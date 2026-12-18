@@ -1,357 +1,1461 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xSparrow portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of a cybersecurity practitioner and programmer going by 0xSparrow. Small bird, root access. Red team and penetration testing portfolio. Hacker terminal layout with a sticky sidebar, terminal windows for about, skills, projects, writeups, certifications and contact. Animated matrix rain background, glitch title, typing roles and boot log. Neon magenta and cyan on deep violet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: sticky identity sidebar on the left, content as stacked terminal windows on the right. Single dark theme by choice. */
-:root{
-  --bg:#0a0612; --surface:#120a22; --ink:#ece8ff; --muted:#9a8fc2; --line:#2b1c4d; --accent:#ff2bd6; --accent2:#19e3ff; --accent-ink:#0a0612;
-  --glow:0 0 18px rgba(255,43,214,.45); --glow2:0 0 14px rgba(25,227,255,.4);
-  --display:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; --title:"Orbitron","JetBrains Mono",sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
-h1,h2,h3{margin:0;text-wrap:balance}
-::selection{background:var(--accent);color:var(--accent-ink)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparrow | Cybersecurity Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --card-bg: #111118;
+        --accent: #00ff41;
+        --accent-alt: #00ccff;
+        --accent-red: #ff0040;
+        --text: #e0e0e0;
+        --text-dim: #8892a0;
+        --service-bg: #0d0d15;
+        --border-color: #1a1a2e;
+      }
 
-<style>
-#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none}
-.scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.12) 3px)}
-.scan::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(25,227,255,.07),transparent);animation:sweep 7s linear infinite}
-@keyframes sweep{to{transform:translateY(calc(100vh + 240px))}}
-@media (max-width:860px){.scan::after{display:none}}
-.shell{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
-.side,main,.id,.win{min-width:0}
-@media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 14px 40px}}
-@media (max-width:480px){body{font-size:15px}.pane{padding:16px!important}.glitch{font-size:26px!important}.bar{padding:8px 12px!important}.path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cta .btn,.links .btn{flex:1 1 100%;text-align:center}}
-</style>
-<canvas id="rain" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-<style>
-.side{position:sticky;top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (max-width:860px){.side{position:static}}
-.id{background:rgba(18,10,34,.88);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 0 0 1px rgba(25,227,255,.06),var(--glow2)}
-.id .tagline{font-family:var(--display);font-size:11px;color:var(--accent2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.glitch{position:relative;font-family:var(--title);font-weight:900;font-size:30px;line-height:1.05;letter-spacing:.01em;display:inline-block;color:var(--ink)}
-.glitch b{color:var(--accent);text-shadow:var(--glow);font-weight:900}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none}
-.glitch::before{color:var(--accent2);transform:translate(-2px,0);clip-path:inset(0 0 100% 0);animation:g1 5s steps(1) infinite}
-.glitch::after{color:var(--accent);transform:translate(2px,0);clip-path:inset(100% 0 0 0);animation:g2 5s steps(1) infinite}
-@keyframes g1{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(10% 0 55% 0)}91%{clip-path:inset(60% 0 8% 0)}93%{clip-path:inset(30% 0 40% 0)}95%{clip-path:inset(0 0 100% 0)}}
-@keyframes g2{0%,88%,100%{clip-path:inset(100% 0 0 0)}90%{clip-path:inset(50% 0 20% 0)}92%{clip-path:inset(5% 0 70% 0)}94%{clip-path:inset(70% 0 5% 0)}96%{clip-path:inset(100% 0 0 0)}}
-.roleline{font-family:var(--display);font-size:13px;margin:14px 0 0;min-height:42px;color:var(--ink)}
-.roleline::before{content:"> ";color:var(--accent2)}
-.cur{display:inline-block;width:8px;height:15px;background:var(--accent2);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.stat{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px;font-family:var(--display);font-size:12px;color:var(--muted)}
-.stat b{color:var(--ink);font-weight:400}
-.stat i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:var(--glow2);margin-right:8px;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.menu{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:13px;background:rgba(18,10,34,.88);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.menu a{display:flex;gap:10px;padding:10px 16px;text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line);transition:background .2s,color .2s,padding .2s}
-.menu li:last-child a{border-bottom:0}
-.menu a span{color:var(--accent)}
-.menu a:hover,.menu a.on{background:rgba(255,43,214,.1);color:var(--accent2);padding-left:22px}
-.menu a.on::after{content:"◂";margin-left:auto;color:var(--accent)}
-@media (max-width:860px){.menu{display:flex;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu li{flex:none}.menu a{border-bottom:0;border-right:1px solid var(--line);white-space:nowrap}.menu a:hover,.menu a.on{padding-left:16px}.menu a.on::after{content:none}}
-</style>
-<div class="shell">
-<aside class="side">
-  <div class="id">
-    <div class="tagline">// operator</div>
-    <h1 class="glitch" data-text="0xSparrow">0x<b>Sparrow</b></h1>
-    <p class="roleline"><span id="role">Cybersecurity &amp; Software Developer</span><span class="cur"></span></p>
-    <ul class="stat">
-      <li><i></i><b>status</b> online</li>
-      <li>os&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Linux, Windows</b></li>
-      <li>focus&nbsp;&nbsp; <b>red team, pentest</b></li>
-      <li>code&nbsp;&nbsp;&nbsp; <b>Python, C, C++, ASM</b></li>
-    </ul>
-  </div>
-  <nav aria-label="Sections">
-    <ul class="menu">
-      <li><a href="#boot" class="on"><span>01</span>whoami</a></li>
-      <li><a href="#skills"><span>02</span>skills</a></li>
-      <li><a href="#projects"><span>03</span>projects</a></li>
-      <li><a href="#writeups"><span>04</span>writeups</a></li>
-      <li><a href="#certs"><span>05</span>certs</a></li>
-      <li><a href="#contact"><span>06</span>connect</a></li>
-    </ul>
-  </nav>
-</aside>
+      html {
+        scroll-behavior: smooth;
+      }
 
-<main>
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Space Grotesk", sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-<style>
-.win{background:rgba(18,10,34,.9);border:1px solid var(--line);border-radius:8px;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px;box-shadow:inset 0 0 50px rgba(255,43,214,.04)}
-.win:hover{border-color:rgba(25,227,255,.4)}
-.bar{display:flex;align-items:center;gap:12px;padding:9px 14px;background:rgba(43,28,77,.55);border-bottom:1px solid var(--line);font-family:var(--display);font-size:12px;color:var(--muted)}
-.dots{display:flex;gap:6px}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.dots i:nth-child(1){background:var(--accent)}
-.dots i:nth-child(2){background:#ffd23f}
-.dots i:nth-child(3){background:var(--accent2)}
-.path b{color:var(--accent2);font-weight:600}
-.pane{padding:20px}
-.cmd{font-family:var(--display);font-size:13px;color:var(--muted);margin:0 0 14px}
-.cmd span{color:var(--accent2)}
-.cmd em{font-style:normal;color:var(--ink)}
-.sample{font-family:var(--display);font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:3px;padding:1px 6px;margin-left:8px;font-weight:400;vertical-align:middle}
-.log{font-family:var(--display);font-size:12.5px;color:var(--muted);display:grid;gap:3px;margin-bottom:18px}
-.log div{animation:fadeup .5s ease-out backwards}
-.log div:nth-child(1){animation-delay:.1s}.log div:nth-child(2){animation-delay:.45s}.log div:nth-child(3){animation-delay:.8s}.log div:nth-child(4){animation-delay:1.15s}
-.log .ok{color:var(--accent2)}
-@keyframes fadeup{from{opacity:0;transform:translateY(6px)}}
-.about p{margin:0 0 14px;max-width:64ch}
-.about h2{font-family:var(--title);font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0 0 14px}
-.about h2 b{color:var(--accent);text-shadow:var(--glow)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.btn{font-family:var(--display);font-size:13px;font-weight:600;text-decoration:none;padding:10px 16px;border:1px solid var(--accent2);color:var(--accent2);border-radius:4px;display:inline-block;transition:box-shadow .2s,transform .2s,background .2s}
-.btn:hover{box-shadow:var(--glow2);transform:translateY(-1px);background:rgba(25,227,255,.08)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:var(--glow)}
-.btn.primary:hover{background:var(--accent)}
-</style>
-<section class="win" id="boot">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~</b></span></div>
-  <div class="pane about">
-    <div class="log" aria-hidden="true">
-      <div>[ <span class="ok">ok</span> ] loading profile 0xSparrow</div>
-      <div>[ <span class="ok">ok</span> ] mounting skills, projects, writeups</div>
-      <div>[ <span class="ok">ok</span> ] encrypted channel ready</div>
-      <div>[ <span class="ok">ok</span> ] access granted</div>
-    </div>
-    <p class="cmd"><span>$</span> <em>cat about.txt</em></p>
-    <h2>Small bird. <b>Root</b> access.</h2>
-    <p>I work in cybersecurity and programming, and I live in a Linux terminal. My field is offensive security: red teaming and penetration testing, backed by web security, reverse engineering and OSINT, with code in Python, C, C++ and assembly.</p>
-    <p>I also build for other hackers. One of my projects is a community platform with writeups, CTFs, practice machines and a leaderboard.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">./view_projects.sh</a>
-      <a class="btn" href="#contact">./connect.sh</a>
-    </div>
-  </div>
-</section>
+      /* ===== 2. الـ Navbar ===== */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 10%;
+        align-items: center;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+        transition: 0.3s;
+        background: transparent;
+      }
 
-<style>
-.scanout{display:grid;gap:0;font-family:var(--display);font-size:13px}
-.grp{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);animation:fadeup .55s ease-out backwards;animation-delay:var(--d,0s)}
-.grp:last-child{border-bottom:0}
-.grp .n{color:var(--muted)}
-.grp .n b{color:var(--accent2);font-weight:600;margin-right:6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-family:var(--display);font-size:12px;padding:3px 9px;border:1px solid var(--line);color:var(--accent2);border-radius:3px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
-.tag:hover{border-color:var(--accent2);box-shadow:var(--glow2)}
-@media (max-width:560px){.grp{grid-template-columns:1fr;gap:8px}}
-</style>
-<section class="win" id="skills">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/skills</b></span></div>
-  <div class="pane">
-    <p class="cmd"><span>$</span> <em>./scan --skills --verbose</em></p>
-    <div class="scanout">
-      <div class="grp" style="--d:.1s"><span class="n"><b>[open]</b>domains</span><div class="tags"><span class="tag">Red teaming</span><span class="tag">Penetration testing</span><span class="tag">Web security</span><span class="tag">Reverse engineering</span><span class="tag">OSINT</span></div></div>
-      <div class="grp" style="--d:.35s"><span class="n"><b>[open]</b>languages</span><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Assembly</span></div></div>
-      <div class="grp" style="--d:.6s"><span class="n"><b>[open]</b>systems</span><div class="tags"><span class="tag">Linux</span><span class="tag">Windows</span></div></div>
-      <div class="grp" style="--d:.85s"><span class="n"><b>[open]</b>tools</span><div class="tags"><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Hashcat</span><span class="tag">Gobuster</span><span class="tag">Hydra</span></div></div>
-    </div>
-  </div>
-</section>
+      .logo {
+        font-weight: 900;
+        font-size: 1.5rem;
+        letter-spacing: -1px;
+        color: var(--text);
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .logo i {
+        margin-right: 8px;
+        color: var(--accent);
+      }
 
-<style>
-.proj{display:grid;gap:14px}
-.card{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:16px 18px;background:rgba(10,6,18,.55);transition:border-color .2s,transform .2s,box-shadow .2s}
-.card:hover{border-left-color:var(--accent2);transform:translateX(4px);box-shadow:var(--glow2)}
-.card h3{font-family:var(--display);font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.card h3::before{content:"drwxr-xr-x";font-size:11px;font-weight:400;color:var(--muted);margin-right:8px}
-.card p{margin:8px 0 12px;color:var(--muted);max-width:64ch}
-.card .tags{margin:0 0 12px}
-.lnk{font-family:var(--display);font-size:13px;color:var(--accent2);text-decoration:none;font-weight:600}
-.lnk:hover{text-decoration:underline}
-</style>
-<section class="win" id="projects">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/projects</b></span></div>
-  <div class="pane">
-    <p class="cmd"><span>$</span> <em>ls -la ./projects</em></p>
-    <div class="proj">
-      <article class="card">
-        <h3>RootForge</h3>
-        <p>A community platform for hackers: writeups, CTF challenges, practice machines, a leaderboard and live chat.</p>
-        <div class="tags"><span class="tag">full-stack</span><span class="tag">ctf infra</span><span class="tag">community</span></div>
-        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
-      </article>
-      <article class="card">
-        <h3>coming-soon-01<span class="sample">placeholder</span></h3>
-        <p>Placeholder. A tool or exploit write-up will land here soon.</p>
-        <div class="tags"><span class="tag">in progress</span></div>
-        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
-      </article>
-      <article class="card">
-        <h3>coming-soon-02<span class="sample">placeholder</span></h3>
-        <p>Placeholder. Another project is coming soon.</p>
-        <div class="tags"><span class="tag">in progress</span></div>
-        <a class="lnk" href="https://github.com/0xsp4rrow">&gt; github.com/0xsp4rrow</a>
-      </article>
-    </div>
-  </div>
-</section>
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-dim);
+        transition: 0.3s;
+        font-size: 0.9rem;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+      .nav-btn {
+        background: var(--accent);
+        color: var(--bg) !important;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .nav-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+      }
 
-<style>
-.rows{list-style:none;margin:0;padding:0;font-family:var(--display);font-size:13px}
-.rows li{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line);transition:background .2s,padding .2s}
-.rows li:hover{background:rgba(25,227,255,.05);padding-left:8px}
-.rows .d{color:var(--muted)}
-.rows .k{color:var(--accent)}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cert{border:1px solid var(--line);border-radius:6px;padding:14px;background:rgba(10,6,18,.55);font-family:var(--display);font-size:13px}
-.cert::before{content:"[ pending ]";display:block;font-size:10px;color:var(--accent2);margin-bottom:6px;letter-spacing:.08em}
-.cert small{display:block;color:var(--muted);margin-top:4px}
-@media (max-width:640px){.rows li{grid-template-columns:1fr;gap:2px}.certs{grid-template-columns:1fr}}
-</style>
-<section class="win" id="writeups">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/writeups</b><span class="sample">coming soon</span></span></div>
-  <div class="pane">
-    <p class="cmd"><span>$</span> <em>cat writeups.log | tail -n 3</em></p>
-    <ul class="rows">
-      <li><span class="d">HTB</span><span>First writeup, coming soon</span><span class="k">tbd</span></li>
-      <li><span class="d">CTF</span><span>CTF writeup, coming soon</span><span class="k">tbd</span></li>
-      <li><span class="d">THM</span><span>Walkthrough, coming soon</span><span class="k">tbd</span></li>
-    </ul>
-  </div>
-</section>
+      /* ===== 3. الـ Hero Section ===== */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at center,
+          #0a0a1a 0%,
+          #050508 100%
+        );
+        transition: background 0.8s ease;
+      }
 
-<section class="win" id="certs">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/certs</b><span class="sample">coming soon</span></span></div>
-  <div class="pane">
-    <p class="cmd"><span>$</span> <em>gpg --list-keys</em></p>
-    <div class="certs">
-      <div class="cert">Certification<small>Coming soon</small></div>
-      <div class="cert">Certification<small>Coming soon</small></div>
-      <div class="cert">Platform badge<small>Coming soon</small></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.contact h2{font-family:var(--title);font-size:clamp(22px,4.5vw,32px);line-height:1.2;margin:0 0 10px;text-shadow:var(--glow)}
-.contact p{color:var(--muted);max-width:56ch;margin:0 0 20px}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.mail{font-family:var(--display);font-size:14px;margin-top:18px;color:var(--muted)}
-.mail b{color:var(--accent2);font-weight:400}
-footer{font-family:var(--display);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 2px}
-</style>
-<section class="win contact" id="contact">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">0xsparrow@fedora:<b>~/connect</b></span></div>
-  <div class="pane">
-    <p class="cmd"><span>$</span> <em>./connect.sh --secure</em></p>
-    <h2>Let's talk security.</h2>
-    <p>Small bird. Root access. Find my code and projects on GitHub.</p>
-    <div class="links">
-      <a class="btn primary" href="https://github.com/0xsp4rrow">github.com/0xsp4rrow</a>
-    </div>
-  </div>
-</section>
-<footer><span>© 2026 0xSparrow</span><span>no trackers. just html, css and a little js<span class="cur"></span></span></footer>
-
-</main>
-</div>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Matrix rain
-  var cv = document.getElementById('rain'), cx = cv.getContext('2d');
-  var chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}$#'.split('');
-  var fs = 16, cols, drops, w, h, dpr = Math.min(window.devicePixelRatio || 1, 3), lastW = 0;
-  function size(){
-    w = innerWidth; h = innerHeight;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(w / fs);
-    drops = []; for (var i = 0; i < cols; i++) drops[i] = Math.random() * -50;
-    cx.fillStyle = '#0a0612'; cx.fillRect(0, 0, w, h);
-    lastW = w;
-  }
-  size();
-  addEventListener('resize', function(){ if (innerWidth !== lastW) size(); });
-  function rain(){
-    cx.fillStyle = 'rgba(10,6,18,.12)'; cx.fillRect(0, 0, w, h);
-    cx.font = fs + 'px JetBrains Mono, monospace';
-    for (var i = 0; i < cols; i++){
-      var c = chars[(Math.random() * chars.length) | 0];
-      cx.fillStyle = (i % 5 === 0) ? '#ff2bd6' : '#19e3ff';
-      cx.fillText(c, i * fs, drops[i] * fs);
-      if (drops[i] * fs > h && Math.random() > .975) drops[i] = 0;
-      drops[i] += .6;
-    }
-  }
-  var timer;
-  function start(){ if (!reduce && !timer) timer = setInterval(rain, 60); }
-  function stop(){ clearInterval(timer); timer = null; }
-  start();
-  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-
-  // Typing roles
-  var roleEl = document.getElementById('role');
-  var roles = ['Cybersecurity & Software Developer', 'Red Team', 'Penetration Testing', 'Web security', 'Reverse engineering'];
-  var ri = 0, ci = roles[0].length, del = true;
-  function typeLoop(){
-    var cur = roles[ri];
-    if (del){
-      ci--; roleEl.textContent = cur.slice(0, ci);
-      if (ci <= 0){ del = false; ri = (ri + 1) % roles.length; }
-      setTimeout(typeLoop, 28);
-    } else {
-      var nx = roles[ri]; ci++; roleEl.textContent = nx.slice(0, ci);
-      if (ci >= nx.length){ del = true; setTimeout(typeLoop, 2200); return; }
-      setTimeout(typeLoop, 55);
-    }
-  }
-  if (!reduce) setTimeout(typeLoop, 2600);
-
-  // Text scramble on nav hover
-  var glyphs = '01#$%&@<>/\\|[]{}';
-  function scramble(el){
-    if (reduce || el._busy) return;
-    var span = el.lastChild, orig = span.textContent, f = 0; el._busy = true;
-    var iv = setInterval(function(){
-      var out = '';
-      for (var i = 0; i < orig.length; i++) out += (i < f / 2) ? orig[i] : glyphs[(Math.random() * glyphs.length) | 0];
-      span.textContent = out; f++;
-      if (f / 2 >= orig.length){ clearInterval(iv); span.textContent = orig; el._busy = false; }
-    }, 35);
-  }
-  var links = document.querySelectorAll('.menu a');
-  links.forEach(function(a){ a.addEventListener('mouseenter', function(){ scramble(a); }); });
-
-  // Active section highlight
-  var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting){
-          links.forEach(function(l){ l.classList.remove('on'); });
-          var a = map[e.target.id]; if (a) a.classList.add('on');
+      .cyber-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: gridPulse 4s ease-in-out infinite alternate;
+      }
+      @keyframes gridPulse {
+        0% {
+          opacity: 0.3;
         }
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
-  }
-})();
-</script>
-</body>
+        100% {
+          opacity: 0.8;
+        }
+      }
+
+      .smoke-container {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .smoke-layer {
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background:
+          radial-gradient(
+            circle at 30% 50%,
+            rgba(0, 255, 65, 0.05) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 50%,
+            rgba(0, 204, 255, 0.05) 0%,
+            transparent 60%
+          );
+        animation: smokeDrift 20s ease-in-out infinite alternate;
+        opacity: 0.6;
+      }
+      .smoke-1 {
+        animation-duration: 25s;
+      }
+      .smoke-2 {
+        animation-duration: 30s;
+        animation-delay: -5s;
+      }
+      .smoke-3 {
+        animation-duration: 20s;
+        animation-delay: -12s;
+      }
+
+      @keyframes smokeDrift {
+        0% {
+          transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+        100% {
+          transform: translate(-5%, -10%) scale(1.2) rotate(5deg);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 5;
+      }
+
+      /* ===== الاسم المتغير (في سطر واحد) ===== */
+      .cyber-name {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        cursor: pointer;
+        min-height: 100px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .real-name,
+      .alias-name {
+        display: inline-block;
+        transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        font-weight: 900;
+        letter-spacing: -2px;
+        white-space: nowrap;
+      }
+
+      .real-name {
+        color: var(--text);
+        opacity: 1;
+        transform: scale(1);
+        text-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
+        font-size: clamp(3rem, 10vw, 6rem);
+        position: relative;
+      }
+
+      .alias-name {
+        color: var(--accent);
+        opacity: 0;
+        transform: scale(0.3) rotate(-10deg);
+        text-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
+        font-size: clamp(3.5rem, 11vw, 7rem);
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%) scale(0.3) rotate(-10deg);
+      }
+      /* Subtle hover effect for the Sparrow wordmark */
+      .cyber-name:hover .real-name {
+        transform: scale(1.04);
+        text-shadow: 0 0 60px rgba(0, 255, 65, 0.35);
+      }
+
+      @keyframes glitchMove {
+        0% {
+          transform: translateX(-100%) rotate(0deg);
+        }
+        100% {
+          transform: translateX(100%) rotate(360deg);
+        }
+      }
+
+      .cyber-name:hover .alias-name {
+        animation: hackAppear 0.6s ease;
+      }
+        50% {
+          opacity: 0.5;
+          transform: translateX(-50%) scale(1.3) rotate(5deg);
+          color: var(--accent-alt);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.1) rotate(0deg);
+          color: var(--accent);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cyber-name {
+          min-height: 70px;
+          gap: 5px;
+        }
+        .real-name,
+        .alias-name {
+          font-size: clamp(2.5rem, 8vw, 4rem) !important;
+        }
+        .cyber-name:hover .alias-name {
+          transform: translateX(-50%) scale(1) !important;
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.4rem;
+        color: var(--text-dim);
+        margin-top: 60px;
+        margin-bottom: 30px;
+      }
+      .hero-subtitle span {
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      .hero-tags {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .hero-tag {
+        padding: 8px 20px;
+        border: 1px solid var(--accent);
+        border-radius: 50px;
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: 0.3s;
+        background: rgba(0, 255, 65, 0.05);
+      }
+      .hero-tag:hover {
+        background: var(--accent);
+        color: var(--bg);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 255, 65, 0.2);
+      }
+
+      /* ===== 4. الـ Marquee ===== */
+      .marquee {
+        background: #0a0a12;
+        padding: 25px 0;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        overflow: hidden;
+      }
+      .marquee-content {
+        display: flex;
+        white-space: nowrap;
+        animation: scroll-inf 25s linear infinite;
+      }
+      .marquee-content span {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.3);
+        padding-right: 60px;
+        letter-spacing: 2px;
+      }
+      .marquee-content span i {
+        color: var(--accent);
+        -webkit-text-stroke: 0;
+        margin: 0 10px;
+      }
+      @keyframes scroll-inf {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ===== 5. About Section ===== */
+      .about-section {
+        position: relative;
+        padding: 120px 10%;
+        background-color: var(--bg);
+        overflow: hidden;
+      }
+      .about-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .about-grid {
+        position: relative;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .huge-title {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+      }
+      .huge-title .outline {
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.3);
+      }
+      .lead-text {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .sub-text {
+        color: var(--text-dim);
+        line-height: 1.8;
+        margin-bottom: 40px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 40px;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--accent);
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .stat-number .highlight-alt {
+        color: var(--accent-alt);
+      }
+
+      /* ===== 6. Skills / Specialties ===== */
+      .container {
+        padding: 100px 10%;
+      }
+      .section-title {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+        color: var(--text);
+      }
+      .section-title span {
+        color: var(--accent);
+      }
+      .section-subtitle {
+        color: var(--text-dim);
+        margin-bottom: 50px;
+        font-size: 1.1rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+      .skill-card {
+        background: var(--card-bg);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+        transform: scaleX(0);
+        transition: 0.4s;
+      }
+      .skill-card:hover::before {
+        transform: scaleX(1);
+      }
+      .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px rgba(0, 255, 65, 0.05);
+      }
+      .skill-card i {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 15px;
+      }
+      .skill-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+      .skill-card p {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+      }
+      .skill-level {
+        margin-top: 15px;
+        height: 4px;
+        background: var(--border-color);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .skill-level .level-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+        border-radius: 5px;
+        transition: 1s;
+      }
+
+      /* ===== 7. اللغات والأدوات ===== */
+      .tools-section {
+        padding: 100px 10%;
+        background: var(--service-bg);
+      }
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 25px;
+        margin-top: 50px;
+      }
+      .tool-card {
+        background: var(--card-bg);
+        padding: 30px 20px;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: 0.4s;
+      }
+      .tool-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 15px 40px rgba(0, 255, 65, 0.05);
+      }
+      .tool-card i {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .tool-card .tool-name {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .tool-card .tool-type {
+        font-size: 0.75rem;
+        color: var(--text-dim);
+        margin-top: 5px;
+        display: block;
+      }
+
+      /* ===== 8. Projects Section ===== */
+      .projects-section {
+        padding: 100px 10%;
+        background: var(--bg);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+      .project-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 30px;
+        border: 1px solid var(--border-color);
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .project-badge {
+        display: inline-block;
+        padding: 5px 15px;
+        background: rgba(0, 255, 65, 0.1);
+        color: var(--accent);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        border: 1px solid rgba(0, 255, 65, 0.2);
+      }
+      .project-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+      .project-card p {
+        color: var(--text-dim);
+        margin-bottom: 20px;
+      }
+      .project-tech {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .project-tech span {
+        padding: 4px 12px;
+        background: rgba(0, 255, 65, 0.05);
+        border: 1px solid var(--border-color);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        color: var(--text-dim);
+      }
+
+      /* ===== 9. Services ===== */
+      .services-section {
+        padding: 100px 10%;
+        background-color: var(--service-bg);
+      }
+      .services-header h2 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 60px;
+        font-weight: 900;
+      }
+      .service-row {
+        display: flex;
+        align-items: center;
+        padding: 50px 0;
+        border-bottom: 1px solid var(--border-color);
+        cursor: pointer;
+        transition: 0.4s;
+      }
+      .service-row:hover {
+        padding-left: 20px;
+      }
+      .service-number {
+        font-size: 5rem;
+        font-weight: 900;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.15);
+        min-width: 130px;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .service-row:hover .service-number {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .service-info {
+        flex: 1;
+        padding-left: 30px;
+      }
+      .service-info h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        transition: 0.3s;
+      }
+      .service-row:hover .service-info h3 {
+        color: var(--accent);
+      }
+      .service-info p {
+        color: var(--text-dim);
+        max-width: 600px;
+        font-size: 1rem;
+      }
+      .service-info i {
+        color: var(--accent);
+        margin-right: 10px;
+      }
+
+      /* ===== 10. Certifications ===== */
+      .cert-section {
+        padding: 100px 10%;
+        background: var(--bg);
+      }
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+      .cert-card {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: 0.4s;
+      }
+      .cert-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-5px);
+      }
+      .cert-card i {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 15px;
+      }
+      .cert-card h4 {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+      }
+      .cert-card p {
+        color: var(--text-dim);
+        font-size: 0.85rem;
+      }
+
+      /* ===== 11. Footer & Reveal ===== */
+      footer {
+        padding: 80px 10%;
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+      }
+      footer h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      footer h2 i {
+        color: var(--accent);
+      }
+      footer .email {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .socials {
+        margin-top: 30px;
+      }
+      .socials a {
+        color: var(--text-dim);
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 1.8rem;
+        transition: 0.3s;
+        display: inline-block;
+      }
+      .socials a:hover {
+        color: var(--accent);
+        transform: translateY(-5px);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== 12. Responsive ===== */
+      @media (max-width: 992px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .services-header h2 {
+          font-size: 2.5rem;
+        }
+        .service-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .service-number {
+          font-size: 3rem;
+          min-width: auto;
+          margin-bottom: 10px;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 15px 5%;
+          flex-wrap: wrap;
+        }
+        .nav-links {
+          gap: 15px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+        .nav-links a {
+          font-size: 0.8rem;
+        }
+        .hero-subtitle {
+          font-size: 1.1rem;
+          margin-top: 50px;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .hero-tags {
+          gap: 10px;
+        }
+        .hero-tag {
+          font-size: 0.75rem;
+          padding: 6px 15px;
+        }
+        .tools-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .nav-links li:not(:last-child) {
+          display: none;
+        }
+        .nav-btn {
+          padding: 8px 18px;
+          font-size: 0.8rem;
+        }
+        .tools-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* ===== 13. Animation ===== */
+      @keyframes strongPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 0 0 25px rgba(0, 255, 65, 0);
+          transform: scale(1.04);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-halved"></i>SPARROW<span>.SEC</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li>
+          <a href="#contact" class="nav-btn"
+            ><i class="fas fa-terminal"></i> Contact</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="hero">
+      <div class="cyber-grid"></div>
+      <div class="smoke-container">
+        <div class="smoke-layer smoke-1"></div>
+        <div class="smoke-layer smoke-2"></div>
+        <div class="smoke-layer smoke-3"></div>
+      </div>
+      <div class="hero-content">
+        <!-- ===== الاسم في سطر واحد ===== -->
+        <h1 class="cyber-name">
+          <span class="real-name">SPARROW</span>
+        </h1>
+        <p class="hero-subtitle">
+          <i class="fas fa-skull"></i> <span>Red Team</span> •
+          <i class="fas fa-microchip"></i> <span>IoT Pentesting</span> •
+          <i class="fas fa-bug"></i> <span>RE</span> •
+          <i class="fas fa-code"></i> <span>Malware Dev</span>
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag"><i class="fas fa-shield"></i> Red Team</span>
+          <span class="hero-tag"
+            ><i class="fas fa-wifi"></i> IoT Pentesting</span
+          >
+          <span class="hero-tag"
+            ><i class="fas fa-microscope"></i> Reverse Engineering</span
+          >
+          <span class="hero-tag"><i class="fas fa-virus"></i> Malware Dev</span>
+          <span class="hero-tag"
+            ><i class="fas fa-network-wired"></i> Pentesting</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee">
+      <div class="marquee-content">
+        <span
+          ><i class="fas fa-skull"></i> RED TEAM
+          <i class="fas fa-arrow-right"></i> IoT PENTESTING
+          <i class="fas fa-arrow-right"></i> REVERSE ENGINEERING
+          <i class="fas fa-arrow-right"></i> MALWARE DEV
+          <i class="fas fa-arrow-right"></i> PENTESTING
+          <i class="fas fa-arrow-right"></i> 2+ YEARS
+          <i class="fas fa-arrow-right"></i> 15+ PROJECTS
+          <i class="fas fa-arrow-right"></i
+        ></span>
+        <span
+          ><i class="fas fa-skull"></i> RED TEAM
+          <i class="fas fa-arrow-right"></i> IoT PENTESTING
+          <i class="fas fa-arrow-right"></i> REVERSE ENGINEERING
+          <i class="fas fa-arrow-right"></i> MALWARE DEV
+          <i class="fas fa-arrow-right"></i> PENTESTING
+          <i class="fas fa-arrow-right"></i> 2+ YEARS
+          <i class="fas fa-arrow-right"></i> 15+ PROJECTS
+          <i class="fas fa-arrow-right"></i
+        ></span>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="about-section reveal">
+      <div class="about-grid">
+        <div class="about-left">
+          <h2 class="huge-title">
+            Offensive <br />
+            <span class="outline">Security</span> <br />
+            Specialist
+          </h2>
+        </div>
+        <div class="about-right">
+          <p class="lead-text">
+            <i class="fas fa-terminal"></i> Breaking systems to build better
+            ones.
+          </p>
+          <p class="sub-text">
+            Cybersecurity specialist with <strong>2+ year</strong> of experience
+            in offensive security. Specializing in
+            <strong>Red Team</strong> operations,
+            <strong>IoT penetration testing</strong>,
+            <strong>reverse engineering</strong>, and
+            <strong>malware development</strong>. Passionate about finding
+            vulnerabilities and developing innovative security solutions.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">2+</span>
+              <span class="stat-label"
+                >Years <br />
+                Experience</span
+              >
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">15+</span>
+              <span class="stat-label"
+                >Projects <br />
+                Completed</span
+              >
+            </div>
+            <div class="stat-item">
+              <span class="stat-number"
+                ><span class="highlight-alt">∞</span></span
+              >
+              <span class="stat-label"
+                >Zero <br />
+                Trust</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="container reveal">
+      <h2 class="section-title"><span>⚡</span> Core <span>Skills</span></h2>
+      <p class="section-subtitle">
+        Specialized in offensive security and penetration testing
+      </p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="fas fa-user-secret"></i>
+          <h3>Red Team</h3>
+          <p>
+            Advanced persistent threat simulation, adversary emulation, and
+            stealth operations.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-microchip"></i>
+          <h3>IoT Pentesting</h3>
+          <p>
+            Firmware analysis, hardware hacking, and embedded systems security
+            assessment.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-microscope"></i>
+          <h3>Reverse Engineering</h3>
+          <p>
+            Binary analysis, decompilation, and understanding malware behavior
+            at assembly level.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 80%"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-virus"></i>
+          <h3>Malware Development</h3>
+          <p>
+            Custom payloads, evasion techniques, and understanding attack
+            vectors.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-network-wired"></i>
+          <h3>Pentesting</h3>
+          <p>
+            Network, web application, and infrastructure penetration testing.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 88%"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-code"></i>
+          <h3>Malware Analysis</h3>
+          <p>
+            Static and dynamic analysis of malicious software using debuggers
+            and sandboxes.
+          </p>
+          <div class="skill-level">
+            <div class="level-bar" style="width: 82%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== اللغات والأدوات ===== -->
+    <section id="tools" class="tools-section reveal">
+      <h2 class="section-title">
+        <span>🛠️</span> Languages & <span>Tools</span>
+      </h2>
+      <p class="section-subtitle">
+        Technologies I use for offensive security operations
+      </p>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <i class="fab fa-python"></i>
+          <span class="tool-name">Python</span>
+          <span class="tool-type">Core Language</span>
+        </div>
+        <div class="tool-card">
+          <i class="fab fa-cuttlefish"></i>
+          <span class="tool-name">C/C++</span>
+          <span class="tool-type">System/Malware</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-microchip"></i>
+          <span class="tool-name">Assembly</span>
+          <span class="tool-type">RE & Exploits</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-terminal"></i>
+          <span class="tool-name">Bash</span>
+          <span class="tool-type">Linux Scripting</span>
+        </div>
+        <div class="tool-card">
+          <i class="fab fa-js"></i>
+          <span class="tool-name">JavaScript</span>
+          <span class="tool-type">Web Security</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-database"></i>
+          <span class="tool-name">SQL</span>
+          <span class="tool-type">Injection & DB</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-code"></i>
+          <span class="tool-name">Go</span>
+          <span class="tool-type">Network Tools</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-gem"></i>
+          <span class="tool-name">Ruby</span>
+          <span class="tool-type">Metasploit/Exploits</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-terminal"></i>
+          <span class="tool-name">PowerShell</span>
+          <span class="tool-type">Windows Red Team</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-skull"></i>
+          <span class="tool-name">Metasploit</span>
+          <span class="tool-type">Exploit Framework</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-bug"></i>
+          <span class="tool-name">IDA Pro</span>
+          <span class="tool-type">RE Tool</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-microscope"></i>
+          <span class="tool-name">Ghidra</span>
+          <span class="tool-type">RE Tool</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-network-wired"></i>
+          <span class="tool-name">Nmap</span>
+          <span class="tool-type">Network Scanner</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-bolt"></i>
+          <span class="tool-name">BeEF</span>
+          <span class="tool-type">Browser Exploitation</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-shield"></i>
+          <span class="tool-name">Burp Suite</span>
+          <span class="tool-type">Web Security</span>
+        </div>
+        <div class="tool-card">
+          <i class="fab fa-git-alt"></i>
+          <span class="tool-name">Git</span>
+          <span class="tool-type">Version Control</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-terminal"></i>
+          <span class="tool-name">Kali Linux</span>
+          <span class="tool-type">Pentesting OS</span>
+        </div>
+        <div class="tool-card">
+          <i class="fab fa-windows"></i>
+          <span class="tool-name">Windows</span>
+          <span class="tool-type">Platform</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-code"></i>
+          <span class="tool-name">x64dbg</span>
+          <span class="tool-type">Debugger</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-shield"></i>
+          <span class="tool-name">Wireshark</span>
+          <span class="tool-type">Network Analyzer</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-virus"></i>
+          <span class="tool-name">Immunity Debugger</span>
+          <span class="tool-type">Exploit Dev</span>
+        </div>
+        <div class="tool-card">
+          <i class="fas fa-cloud"></i>
+          <span class="tool-name">Shodan</span>
+          <span class="tool-type">IoT Recon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="projects-section reveal">
+      <h2 class="section-title">
+        <span>📁</span> Featured <span>Project</span>
+      </h2>
+      <p class="section-subtitle">
+        Educational cybersecurity research & development
+      </p>
+      <div class="projects-grid" style="display: flex; justify-content: center">
+        <div class="project-card" style="max-width: 600px">
+          <div class="project-badge">
+            <i class="fas fa-keyboard"></i> Keylogger
+          </div>
+          <h3>Advanced Keylogger (Educational)</h3>
+          <p>
+            Custom keylogger developed for
+            <strong>educational purposes</strong> and
+            <strong>cybersecurity research</strong>. Includes:
+          </p>
+          <ul
+            style="
+              color: var(--text-dim);
+              font-size: 0.9rem;
+              margin: 15px 0;
+              text-align: left;
+              padding-left: 20px;
+            "
+          >
+            <li>✅ Real-time keyboard monitoring (educational)</li>
+            <li>✅ Process detection and analysis</li>
+            <li>✅ Clipboard monitoring</li>
+            <li>✅ Screenshot capture</li>
+            <li>✅ Clipboard monitoring awareness</li>
+            <li>✅ System information gathering</li>
+            <li>✅ Educational use only</li>
+          </ul>
+          <div class="project-tech">
+            <span>C++</span>
+            <span>Python</span>
+            <span>WinAPI</span>
+            <span>Linux</span>
+          </div>
+
+          <div
+            style="
+              margin-top: 20px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 15px;
+            "
+          >
+            <a
+              href="https://mega.nz/file/vCYwyJia#BC4XtYPnbxmdESMD7aHyG2yG0fYgN2zo-DHQ0E8w5Xk"
+              target="_blank"
+              class="download-btn"
+              style="
+                display: inline-block;
+                padding: 14px 35px;
+                background: linear-gradient(
+                  135deg,
+                  var(--accent),
+                  var(--accent-alt)
+                );
+                color: var(--bg);
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 1rem;
+                transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+                position: relative;
+                overflow: hidden;
+                animation: strongPulse 1.5s ease-in-out infinite;
+              "
+              onmouseover="
+                this.style.transform = 'scale(1.08)';
+                this.style.boxShadow = '0 0 80px rgba(0,255,65,0.7)';
+                this.style.background =
+                  'linear-gradient(135deg, #00ff41, #00e5ff)';
+                this.style.animation = 'none';
+              "
+              onmouseout="
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 0 30px rgba(0,255,65,0.2)';
+                this.style.background =
+                  'linear-gradient(135deg, var(--accent), var(--accent-alt))';
+                this.style.animation = 'strongPulse 1.5s ease-in-out infinite';
+              "
+              onclick="
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                  this.style.transform = 'scale(1.08)';
+                }, 150);
+              "
+            >
+              <i class="fas fa-download"></i> Download from Mega
+            </a>
+            <span style="color: var(--text-dim); font-size: 0.8rem">
+              <i class="fas fa-lock"></i> Password:
+              <strong style="color: var(--accent)">kernel123</strong>
+            </span>
+            <p
+              style="color: var(--text-dim); font-size: 0.7rem; margin-top: 5px"
+            >
+              <i class="fas fa-info-circle"></i> For educational use only. Use
+              responsibly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="services-section reveal">
+      <div class="services-header">
+        <h2>What I <span style="color: var(--accent)">Offer</span></h2>
+      </div>
+      <div class="services-container">
+        <div class="service-row">
+          <div class="service-number">01</div>
+          <div class="service-info">
+            <h3><i class="fas fa-user-secret"></i> Red Team Operations</h3>
+            <p>
+              Simulating real-world attacks to test your organization's security
+              posture and incident response capabilities.
+            </p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-number">02</div>
+          <div class="service-info">
+            <h3><i class="fas fa-microchip"></i> IoT Security Assessment</h3>
+            <p>
+              Comprehensive security testing of IoT devices, firmware, and
+              communication protocols.
+            </p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-number">03</div>
+          <div class="service-info">
+            <h3><i class="fas fa-microscope"></i> Reverse Engineering</h3>
+            <p>
+              Analyzing binaries, malware, and proprietary protocols to
+              understand their inner workings.
+            </p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-number">04</div>
+          <div class="service-info">
+            <h3><i class="fas fa-virus"></i> Malware Development</h3>
+            <p>
+              Creating custom tools and payloads for penetration testing and
+              security research.
+            </p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-number">05</div>
+          <div class="service-info">
+            <h3><i class="fas fa-network-wired"></i> Penetration Testing</h3>
+            <p>
+              Comprehensive network, web, and infrastructure security
+              assessments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section class="cert-section reveal">
+      <h2 class="section-title">
+        <span>📜</span> Certifications & <span>Training</span>
+      </h2>
+      <p class="section-subtitle">Continuous learning in cybersecurity</p>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>CEH</h4>
+          <p>Certified Ethical Hacker</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>OSCP</h4>
+          <p>Offensive Security Certified Professional</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>IoT Security</h4>
+          <p>IoT Penetration Testing</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>Malware Analysis</h4>
+          <p>Advanced Malware Analysis</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>Red Team</h4>
+          <p>Red Team Operations</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h4>RE</h4>
+          <p>Reverse Engineering</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact" class="reveal">
+      <h2><i class="fas fa-terminal"></i> Let's Hack Together</h2>
+      <p style="font-size: 1.2rem; font-weight: 700; margin-bottom: 15px">
+        <span style="color: var(--accent-alt)">Sparrow</span>
+      </p>
+      <p>
+        <i class="fas fa-envelope"></i>
+        <span class="email">0xSparrow.exe@gmail.com</span>
+      </p>
+      <div class="socials">
+        <a href="https://github.com/0xsp4rrow" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          ><i class="fab fa-github"></i
+        ></a>
+      </div>
+
+      <p style="margin-top: 40px; color: var(--text-dim); font-size: 0.8rem">
+        <i class="fas fa-skull"></i> 2026 Sparrow | Offensive
+        Security Specialist
+      </p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      (function () {
+        // 1. Reveal Animation
+        const reveal = () => {
+          const reveals = document.querySelectorAll(".reveal");
+          reveals.forEach((element) => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+              element.classList.add("active");
+            }
+          });
+        };
+
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("DOMContentLoaded", reveal);
+
+        // 2. Navbar Background Change
+        const nav = document.querySelector(".navbar");
+        const hero = document.querySelector(".hero");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            nav.style.background = "rgba(10, 10, 15, 0.95)";
+            nav.style.padding = "15px 10%";
+          } else {
+            nav.style.background = "transparent";
+            nav.style.padding = "20px 10%";
+          }
+        });
+
+        // 3. Skill Level Animation
+        const skillBars = document.querySelectorAll(".level-bar");
+        const animateSkills = () => {
+          skillBars.forEach((bar) => {
+            const rect = bar.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+              const width = bar.style.width;
+              bar.style.width = "0%";
+              setTimeout(() => {
+                bar.style.width = width;
+              }, 100);
+            }
+          });
+        };
+
+        window.addEventListener("scroll", animateSkills);
+        window.addEventListener("DOMContentLoaded", animateSkills);
+
+        // 4. Hero background change on name hover
+        const cyberName = document.querySelector(".cyber-name");
+        if (cyberName) {
+          cyberName.addEventListener("mouseenter", () => {
+            hero.style.transition = "background 0.8s ease";
+            hero.style.background =
+              "radial-gradient(ellipse at center, #0a0a1a 0%, #0a0a0f 100%)";
+          });
+
+          cyberName.addEventListener("mouseleave", () => {
+            hero.style.background =
+              "radial-gradient(ellipse at center, #0a0a1a 0%, #050508 100%)";
+          });
+        }
+
+        console.log(" Sparrow | Cybersecurity Portfolio");
+        console.log(" Offensive Security Specialist");
+        console.log(" Red Team • IoT Pentesting • RE • Malware Dev");
+      })();
+    </script>
+  </body>
 </html>
