@@ -1,1461 +1,1196 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sparrow | Cybersecurity Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sparrow — Offensive Security Specialist</title>
+    <meta
+      name="description"
+      content="Sparrow — Offensive security specialist: Red Team, IoT penetration testing, reverse engineering, malware analysis. Authorized engagements only."
+    />
+    <meta name="author" content="Sparrow" />
+    <meta
+      name="keywords"
+      content="red team, penetration testing, IoT security, reverse engineering, malware analysis, Sparrow, RootforgeCTF"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://0xsp4rrow.github.io/" />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Sparrow — Offensive Security Specialist"
+    />
+    <meta
+      property="og:description"
+      content="Red Team · IoT Security · Reverse Engineering · Malware Analysis"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://0xsp4rrow.github.io/" />
+    <meta
+      property="og:image"
+      content="https://0xsp4rrow.github.io/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&display=swap"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e14'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='bold' text-anchor='middle' fill='%2300ff9d'%3ES%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <style>
-      :root {
-        --bg: #0a0a0f;
-        --card-bg: #111118;
-        --accent: #00ff41;
-        --accent-alt: #00ccff;
-        --accent-red: #ff0040;
-        --text: #e0e0e0;
-        --text-dim: #8892a0;
-        --service-bg: #0d0d15;
-        --border-color: #1a1a2e;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: "Space Grotesk", sans-serif;
-        line-height: 1.6;
-        overflow-x: hidden;
-      }
-
-      /* ===== 2. الـ Navbar ===== */
-      .navbar {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        padding: 20px 10%;
-        align-items: center;
-        z-index: 1000;
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(0, 255, 65, 0.1);
-        transition: 0.3s;
-        background: transparent;
-      }
-
-      .logo {
-        font-weight: 900;
-        font-size: 1.5rem;
-        letter-spacing: -1px;
-        color: var(--text);
-      }
-      .logo span {
-        color: var(--accent);
-      }
-      .logo i {
-        margin-right: 8px;
-        color: var(--accent);
-      }
-
-      .nav-links {
-        list-style: none;
-        display: flex;
-        gap: 30px;
-        align-items: center;
-      }
-      .nav-links a {
-        text-decoration: none;
-        color: var(--text-dim);
-        transition: 0.3s;
-        font-size: 0.9rem;
-      }
-      .nav-links a:hover {
-        color: var(--accent);
-      }
-      .nav-btn {
-        background: var(--accent);
-        color: var(--bg) !important;
-        padding: 10px 25px;
-        border-radius: 50px;
-        font-weight: bold;
-        transition: 0.3s;
-      }
-      .nav-btn:hover {
-        transform: scale(1.05);
-        box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
-      }
-
-      /* ===== 3. الـ Hero Section ===== */
-      .hero {
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(
-          ellipse at center,
-          #0a0a1a 0%,
-          #050508 100%
-        );
-        transition: background 0.8s ease;
-      }
-
-      .cyber-grid {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        background-image:
-          linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
-        background-size: 60px 60px;
-        animation: gridPulse 4s ease-in-out infinite alternate;
-      }
-      @keyframes gridPulse {
-        0% {
-          opacity: 0.3;
-        }
-        100% {
-          opacity: 0.8;
-        }
-      }
-
-      .smoke-container {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .smoke-layer {
-        position: absolute;
-        width: 200%;
-        height: 200%;
-        top: -50%;
-        left: -50%;
-        background:
-          radial-gradient(
-            circle at 30% 50%,
-            rgba(0, 255, 65, 0.05) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            circle at 70% 50%,
-            rgba(0, 204, 255, 0.05) 0%,
-            transparent 60%
-          );
-        animation: smokeDrift 20s ease-in-out infinite alternate;
-        opacity: 0.6;
-      }
-      .smoke-1 {
-        animation-duration: 25s;
-      }
-      .smoke-2 {
-        animation-duration: 30s;
-        animation-delay: -5s;
-      }
-      .smoke-3 {
-        animation-duration: 20s;
-        animation-delay: -12s;
-      }
-
-      @keyframes smokeDrift {
-        0% {
-          transform: translate(0, 0) scale(1) rotate(0deg);
-        }
-        100% {
-          transform: translate(-5%, -10%) scale(1.2) rotate(5deg);
-        }
-      }
-
-      .hero-content {
-        position: relative;
-        z-index: 5;
-      }
-
-      /* ===== الاسم المتغير (في سطر واحد) ===== */
-      .cyber-name {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-        cursor: pointer;
-        min-height: 100px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-      }
-
-      .real-name,
-      .alias-name {
-        display: inline-block;
-        transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        font-weight: 900;
-        letter-spacing: -2px;
-        white-space: nowrap;
-      }
-
-      .real-name {
-        color: var(--text);
-        opacity: 1;
-        transform: scale(1);
-        text-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
-        font-size: clamp(3rem, 10vw, 6rem);
-        position: relative;
-      }
-
-      .alias-name {
-        color: var(--accent);
-        opacity: 0;
-        transform: scale(0.3) rotate(-10deg);
-        text-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
-        font-size: clamp(3.5rem, 11vw, 7rem);
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%) scale(0.3) rotate(-10deg);
-      }
-      /* Subtle hover effect for the Sparrow wordmark */
-      .cyber-name:hover .real-name {
-        transform: scale(1.04);
-        text-shadow: 0 0 60px rgba(0, 255, 65, 0.35);
-      }
-
-      @keyframes glitchMove {
-        0% {
-          transform: translateX(-100%) rotate(0deg);
-        }
-        100% {
-          transform: translateX(100%) rotate(360deg);
-        }
-      }
-
-      .cyber-name:hover .alias-name {
-        animation: hackAppear 0.6s ease;
-      }
-        50% {
-          opacity: 0.5;
-          transform: translateX(-50%) scale(1.3) rotate(5deg);
-          color: var(--accent-alt);
-        }
-        100% {
-          opacity: 1;
-          transform: translateX(-50%) scale(1.1) rotate(0deg);
-          color: var(--accent);
-        }
-      }
-
-      @media (max-width: 768px) {
-        .cyber-name {
-          min-height: 70px;
-          gap: 5px;
-        }
-        .real-name,
-        .alias-name {
-          font-size: clamp(2.5rem, 8vw, 4rem) !important;
-        }
-        .cyber-name:hover .alias-name {
-          transform: translateX(-50%) scale(1) !important;
-        }
-      }
-
-      .hero-subtitle {
-        font-size: 1.4rem;
-        color: var(--text-dim);
-        margin-top: 60px;
-        margin-bottom: 30px;
-      }
-      .hero-subtitle span {
-        color: var(--accent);
-        font-weight: bold;
-      }
-
-      .hero-tags {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-top: 30px;
-      }
-      .hero-tag {
-        padding: 8px 20px;
-        border: 1px solid var(--accent);
-        border-radius: 50px;
-        color: var(--accent);
-        font-size: 0.85rem;
-        font-weight: 600;
-        transition: 0.3s;
-        background: rgba(0, 255, 65, 0.05);
-      }
-      .hero-tag:hover {
-        background: var(--accent);
-        color: var(--bg);
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(0, 255, 65, 0.2);
-      }
-
-      /* ===== 4. الـ Marquee ===== */
-      .marquee {
-        background: #0a0a12;
-        padding: 25px 0;
-        border-top: 1px solid var(--border-color);
-        border-bottom: 1px solid var(--border-color);
-        display: flex;
-        overflow: hidden;
-      }
-      .marquee-content {
-        display: flex;
-        white-space: nowrap;
-        animation: scroll-inf 25s linear infinite;
-      }
-      .marquee-content span {
-        font-size: 1.6rem;
-        font-weight: 700;
-        color: transparent;
-        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.3);
-        padding-right: 60px;
-        letter-spacing: 2px;
-      }
-      .marquee-content span i {
-        color: var(--accent);
-        -webkit-text-stroke: 0;
-        margin: 0 10px;
-      }
-      @keyframes scroll-inf {
-        from {
-          transform: translateX(0);
-        }
-        to {
-          transform: translateX(-50%);
-        }
-      }
-
-      /* ===== 5. About Section ===== */
-      .about-section {
-        position: relative;
-        padding: 120px 10%;
-        background-color: var(--bg);
-        overflow: hidden;
-      }
-      .about-section::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
-        background-size: 50px 50px;
-        z-index: 1;
-        pointer-events: none;
-      }
-      .about-grid {
-        position: relative;
-        z-index: 3;
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 80px;
-        align-items: start;
-      }
-      .huge-title {
-        font-size: clamp(2.5rem, 5vw, 4.5rem);
-        font-weight: 900;
-        line-height: 1.1;
-      }
-      .huge-title .outline {
-        color: transparent;
-        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.3);
-      }
-      .lead-text {
-        font-size: 1.6rem;
-        margin-bottom: 25px;
-        font-weight: 700;
-        color: var(--accent);
-      }
-      .sub-text {
-        color: var(--text-dim);
-        line-height: 1.8;
-        margin-bottom: 40px;
-      }
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-        border-top: 1px solid var(--border-color);
-        padding-top: 40px;
-      }
-      .stat-item {
-        text-align: center;
-      }
-      .stat-number {
-        font-size: 3rem;
-        font-weight: 900;
-        color: var(--accent);
-        display: block;
-      }
-      .stat-label {
-        font-size: 0.8rem;
-        color: var(--text-dim);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-      }
-      .stat-number .highlight-alt {
-        color: var(--accent-alt);
-      }
-
-      /* ===== 6. Skills / Specialties ===== */
-      .container {
-        padding: 100px 10%;
-      }
-      .section-title {
-        font-size: 2.8rem;
-        margin-bottom: 20px;
-        color: var(--text);
-      }
-      .section-title span {
-        color: var(--accent);
-      }
-      .section-subtitle {
-        color: var(--text-dim);
-        margin-bottom: 50px;
-        font-size: 1.1rem;
-      }
-
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-      }
-      .skill-card {
-        background: var(--card-bg);
-        padding: 35px;
-        border-radius: 20px;
-        border: 1px solid var(--border-color);
-        transition: 0.4s;
-        position: relative;
-        overflow: hidden;
-      }
-      .skill-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background: linear-gradient(90deg, var(--accent), var(--accent-alt));
-        transform: scaleX(0);
-        transition: 0.4s;
-      }
-      .skill-card:hover::before {
-        transform: scaleX(1);
-      }
-      .skill-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--accent);
-        box-shadow: 0 20px 40px rgba(0, 255, 65, 0.05);
-      }
-      .skill-card i {
-        font-size: 2.5rem;
-        color: var(--accent);
-        margin-bottom: 15px;
-      }
-      .skill-card h3 {
-        font-size: 1.2rem;
-        margin-bottom: 10px;
-      }
-      .skill-card p {
-        color: var(--text-dim);
-        font-size: 0.9rem;
-      }
-      .skill-level {
-        margin-top: 15px;
-        height: 4px;
-        background: var(--border-color);
-        border-radius: 5px;
-        overflow: hidden;
-      }
-      .skill-level .level-bar {
-        height: 100%;
-        background: linear-gradient(90deg, var(--accent), var(--accent-alt));
-        border-radius: 5px;
-        transition: 1s;
-      }
-
-      /* ===== 7. اللغات والأدوات ===== */
-      .tools-section {
-        padding: 100px 10%;
-        background: var(--service-bg);
-      }
-      .tools-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 25px;
-        margin-top: 50px;
-      }
-      .tool-card {
-        background: var(--card-bg);
-        padding: 30px 20px;
-        border-radius: 15px;
-        border: 1px solid var(--border-color);
-        text-align: center;
-        transition: 0.4s;
-      }
-      .tool-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-5px) scale(1.03);
-        box-shadow: 0 15px 40px rgba(0, 255, 65, 0.05);
-      }
-      .tool-card i {
-        font-size: 3rem;
-        color: var(--accent);
-        margin-bottom: 12px;
-        display: block;
-      }
-      .tool-card .tool-name {
-        font-weight: 600;
-        font-size: 1rem;
-      }
-      .tool-card .tool-type {
-        font-size: 0.75rem;
-        color: var(--text-dim);
-        margin-top: 5px;
-        display: block;
-      }
-
-      /* ===== 8. Projects Section ===== */
-      .projects-section {
-        padding: 100px 10%;
-        background: var(--bg);
-      }
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-        margin-top: 50px;
-      }
-      .project-card {
-        background: var(--card-bg);
-        border-radius: 20px;
-        padding: 30px;
-        border: 1px solid var(--border-color);
-        transition: 0.4s;
-        position: relative;
-        overflow: hidden;
-      }
-      .project-card:hover {
-        transform: translateY(-10px);
-        border-color: var(--accent);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      }
-      .project-badge {
-        display: inline-block;
-        padding: 5px 15px;
-        background: rgba(0, 255, 65, 0.1);
-        color: var(--accent);
-        border-radius: 50px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        margin-bottom: 15px;
-        border: 1px solid rgba(0, 255, 65, 0.2);
-      }
-      .project-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-      }
-      .project-card p {
-        color: var(--text-dim);
-        margin-bottom: 20px;
-      }
-      .project-tech {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-      }
-      .project-tech span {
-        padding: 4px 12px;
-        background: rgba(0, 255, 65, 0.05);
-        border: 1px solid var(--border-color);
-        border-radius: 50px;
-        font-size: 0.75rem;
-        color: var(--text-dim);
-      }
-
-      /* ===== 9. Services ===== */
-      .services-section {
-        padding: 100px 10%;
-        background-color: var(--service-bg);
-      }
-      .services-header h2 {
-        font-size: 3.5rem;
-        line-height: 1.1;
-        margin-bottom: 60px;
-        font-weight: 900;
-      }
-      .service-row {
-        display: flex;
-        align-items: center;
-        padding: 50px 0;
-        border-bottom: 1px solid var(--border-color);
-        cursor: pointer;
-        transition: 0.4s;
-      }
-      .service-row:hover {
-        padding-left: 20px;
-      }
-      .service-number {
-        font-size: 5rem;
-        font-weight: 900;
-        color: transparent;
-        -webkit-text-stroke: 1px rgba(0, 255, 65, 0.15);
-        min-width: 130px;
-        opacity: 0;
-        transform: translateX(-30px);
-        transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      .service-row:hover .service-number {
-        opacity: 1;
-        transform: translateX(0);
-      }
-      .service-info {
-        flex: 1;
-        padding-left: 30px;
-      }
-      .service-info h3 {
-        font-size: 2rem;
-        margin-bottom: 10px;
-        transition: 0.3s;
-      }
-      .service-row:hover .service-info h3 {
-        color: var(--accent);
-      }
-      .service-info p {
-        color: var(--text-dim);
-        max-width: 600px;
-        font-size: 1rem;
-      }
-      .service-info i {
-        color: var(--accent);
-        margin-right: 10px;
-      }
-
-      /* ===== 10. Certifications ===== */
-      .cert-section {
-        padding: 100px 10%;
-        background: var(--bg);
-      }
-      .cert-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 30px;
-        margin-top: 50px;
-      }
-      .cert-card {
-        background: var(--card-bg);
-        padding: 30px;
-        border-radius: 15px;
-        border: 1px solid var(--border-color);
-        text-align: center;
-        transition: 0.4s;
-      }
-      .cert-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-5px);
-      }
-      .cert-card i {
-        font-size: 3rem;
-        color: var(--accent);
-        margin-bottom: 15px;
-      }
-      .cert-card h4 {
-        font-size: 1.1rem;
-        margin-bottom: 5px;
-      }
-      .cert-card p {
-        color: var(--text-dim);
-        font-size: 0.85rem;
-      }
-
-      /* ===== 11. Footer & Reveal ===== */
-      footer {
-        padding: 80px 10%;
-        text-align: center;
-        border-top: 1px solid var(--border-color);
-      }
-      footer h2 {
-        font-size: 2.5rem;
-        margin-bottom: 20px;
-      }
-      footer h2 i {
-        color: var(--accent);
-      }
-      footer .email {
-        color: var(--accent);
-        font-weight: 600;
-      }
-      .socials {
-        margin-top: 30px;
-      }
-      .socials a {
-        color: var(--text-dim);
-        text-decoration: none;
-        margin: 0 15px;
-        font-size: 1.8rem;
-        transition: 0.3s;
-        display: inline-block;
-      }
-      .socials a:hover {
-        color: var(--accent);
-        transform: translateY(-5px);
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: 1s ease-out;
-      }
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* ===== 12. Responsive ===== */
-      @media (max-width: 992px) {
-        .about-grid {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-        .services-header h2 {
-          font-size: 2.5rem;
-        }
-        .service-row {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .service-number {
-          font-size: 3rem;
-          min-width: auto;
-          margin-bottom: 10px;
-        }
-        .stats-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (max-width: 768px) {
-        .navbar {
-          padding: 15px 5%;
-          flex-wrap: wrap;
-        }
-        .nav-links {
-          gap: 15px;
-          flex-wrap: wrap;
-          justify-content: flex-end;
-        }
-        .nav-links a {
-          font-size: 0.8rem;
-        }
-        .hero-subtitle {
-          font-size: 1.1rem;
-          margin-top: 50px;
-        }
-        .projects-grid {
-          grid-template-columns: 1fr;
-        }
-        .stats-grid {
-          grid-template-columns: 1fr;
-          gap: 15px;
-        }
-        .hero-tags {
-          gap: 10px;
-        }
-        .hero-tag {
-          font-size: 0.75rem;
-          padding: 6px 15px;
-        }
-        .tools-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (max-width: 480px) {
-        .nav-links li:not(:last-child) {
-          display: none;
-        }
-        .nav-btn {
-          padding: 8px 18px;
-          font-size: 0.8rem;
-        }
-        .tools-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      /* ===== 13. Animation ===== */
-      @keyframes strongPulse {
-        0% {
-          box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7);
-          transform: scale(1);
-        }
-        50% {
-          box-shadow: 0 0 0 25px rgba(0, 255, 65, 0);
-          transform: scale(1.04);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
-          transform: scale(1);
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-
   <body>
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar" id="navbar">
-      <div class="logo">
-        <i class="fas fa-shield-halved"></i>SPARROW<span>.SEC</span>
-      </div>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Services</a></li>
-        <li>
-          <a href="#contact" class="nav-btn"
-            ><i class="fas fa-terminal"></i> Contact</a
+    <a
+      href="#main"
+      class="skip-link"
+      data-en="Skip to content"
+      data-ar="تخطَّ إلى المحتوى"
+      >Skip to content</a
+    >
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Primary">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Sparrow home">
+          <span class="brand-dot">▸</span>sparrow<span class="brand-suffix"
+            >@sec</span
           >
-        </li>
-      </ul>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" data-en="About" data-ar="عنّي">About</a></li>
+          <li>
+            <a href="#services" data-en="Services" data-ar="الخدمات"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a href="#projects" data-en="Projects" data-ar="المشاريع"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a href="#writeups" data-en="Write-ups" data-ar="مقالات"
+              >Write-ups</a
+            >
+          </li>
+          <li>
+            <a href="#ethics" data-en="Ethics" data-ar="الأخلاقيات">Ethics</a>
+          </li>
+          <li>
+            <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            class="lang-btn"
+            id="langToggle"
+            aria-label="Switch language"
+            title="AR / EN"
+          >
+            <span id="langLabel">AR</span>
+          </button>
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle theme"
+            title="Theme"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </nav>
 
-    <!-- ===== HERO ===== -->
-    <header class="hero" id="hero">
-      <div class="cyber-grid"></div>
-      <div class="smoke-container">
-        <div class="smoke-layer smoke-1"></div>
-        <div class="smoke-layer smoke-2"></div>
-        <div class="smoke-layer smoke-3"></div>
-      </div>
-      <div class="hero-content">
-        <!-- ===== الاسم في سطر واحد ===== -->
-        <h1 class="cyber-name">
-          <span class="real-name">SPARROW</span>
-        </h1>
-        <p class="hero-subtitle">
-          <i class="fas fa-skull"></i> <span>Red Team</span> •
-          <i class="fas fa-microchip"></i> <span>IoT Pentesting</span> •
-          <i class="fas fa-bug"></i> <span>RE</span> •
-          <i class="fas fa-code"></i> <span>Malware Dev</span>
-        </p>
-        <div class="hero-tags">
-          <span class="hero-tag"><i class="fas fa-shield"></i> Red Team</span>
-          <span class="hero-tag"
-            ><i class="fas fa-wifi"></i> IoT Pentesting</span
-          >
-          <span class="hero-tag"
-            ><i class="fas fa-microscope"></i> Reverse Engineering</span
-          >
-          <span class="hero-tag"><i class="fas fa-virus"></i> Malware Dev</span>
-          <span class="hero-tag"
-            ><i class="fas fa-network-wired"></i> Pentesting</span
-          >
-        </div>
-      </div>
-    </header>
-
-    <!-- ===== MARQUEE ===== -->
-    <div class="marquee">
-      <div class="marquee-content">
-        <span
-          ><i class="fas fa-skull"></i> RED TEAM
-          <i class="fas fa-arrow-right"></i> IoT PENTESTING
-          <i class="fas fa-arrow-right"></i> REVERSE ENGINEERING
-          <i class="fas fa-arrow-right"></i> MALWARE DEV
-          <i class="fas fa-arrow-right"></i> PENTESTING
-          <i class="fas fa-arrow-right"></i> 2+ YEARS
-          <i class="fas fa-arrow-right"></i> 15+ PROJECTS
-          <i class="fas fa-arrow-right"></i
-        ></span>
-        <span
-          ><i class="fas fa-skull"></i> RED TEAM
-          <i class="fas fa-arrow-right"></i> IoT PENTESTING
-          <i class="fas fa-arrow-right"></i> REVERSE ENGINEERING
-          <i class="fas fa-arrow-right"></i> MALWARE DEV
-          <i class="fas fa-arrow-right"></i> PENTESTING
-          <i class="fas fa-arrow-right"></i> 2+ YEARS
-          <i class="fas fa-arrow-right"></i> 15+ PROJECTS
-          <i class="fas fa-arrow-right"></i
-        ></span>
-      </div>
-    </div>
-
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="about-section reveal">
-      <div class="about-grid">
-        <div class="about-left">
-          <h2 class="huge-title">
-            Offensive <br />
-            <span class="outline">Security</span> <br />
-            Specialist
-          </h2>
-        </div>
-        <div class="about-right">
-          <p class="lead-text">
-            <i class="fas fa-terminal"></i> Breaking systems to build better
-            ones.
-          </p>
-          <p class="sub-text">
-            Cybersecurity specialist with <strong>2+ year</strong> of experience
-            in offensive security. Specializing in
-            <strong>Red Team</strong> operations,
-            <strong>IoT penetration testing</strong>,
-            <strong>reverse engineering</strong>, and
-            <strong>malware development</strong>. Passionate about finding
-            vulnerabilities and developing innovative security solutions.
-          </p>
-          <div class="stats-grid">
-            <div class="stat-item">
-              <span class="stat-number">2+</span>
-              <span class="stat-label"
-                >Years <br />
-                Experience</span
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <span class="status-badge">
+                <span class="status-dot"></span>
+                <span
+                  data-en="Available for authorized engagements"
+                  data-ar="متاح لمهام مصرّح بها"
+                  >Available for authorized engagements</span
+                >
+              </span>
+              <h1
+                data-en="I help organizations find <span class='accent'>vulnerabilities</span> before attackers do."
+                data-ar="بساعد المؤسسات تكتشف <span class='accent'>الثغرات</span> قبل المهاجمين."
               >
+                I help organizations find
+                <span class="accent">vulnerabilities</span> before attackers do.
+              </h1>
+              <p
+                class="hero-sub"
+                data-en="Sparrow — Offensive Security Specialist"
+                data-ar="Sparrow — متخصص أمن هجومي"
+              >
+                Sparrow — Offensive Security Specialist
+              </p>
+              <div class="hero-tags">
+                <span data-en="Red Team" data-ar="Red Team">Red Team</span>
+                <span data-en="IoT Security" data-ar="أمن إنترنت الأشياء"
+                  >IoT Security</span
+                >
+                <span data-en="Reverse Engineering" data-ar="هندسة عكسية"
+                  >Reverse Engineering</span
+                >
+                <span data-en="Malware Analysis" data-ar="تحليل برمجيات خبيثة"
+                  >Malware Analysis</span
+                >
+              </div>
+              <div class="hero-cta">
+                <a
+                  href="#contact"
+                  class="btn btn-primary"
+                  data-en="Request an Assessment →"
+                  data-ar="اطلب تقييم →"
+                  >Request an Assessment →</a
+                >
+                <a
+                  href="assets/cv.pdf"
+                  class="btn btn-ghost"
+                  download
+                  data-en="Download CV"
+                  data-ar="تحميل السيرة الذاتية"
+                  >Download CV</a
+                >
+              </div>
             </div>
-            <div class="stat-item">
-              <span class="stat-number">15+</span>
-              <span class="stat-label"
-                >Projects <br />
-                Completed</span
-              >
-            </div>
-            <div class="stat-item">
-              <span class="stat-number"
-                ><span class="highlight-alt">∞</span></span
-              >
-              <span class="stat-label"
-                >Zero <br />
-                Trust</span
-              >
+            <div class="terminal" aria-hidden="true" dir="ltr">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span class="dot-r"></span><span class="dot-y"></span
+                  ><span class="dot-g"></span>
+                </div>
+                <span class="terminal-title">sparrow@sec ~</span>
+              </div>
+              <div class="terminal-body">
+                <div>
+                  <span class="prompt">$</span> <span class="cmd">whoami</span>
+                </div>
+                <div class="out">sparrow — offensive security</div>
+                <div>
+                  <span class="prompt">$</span>
+                  <span class="cmd">cat focus.txt</span>
+                </div>
+                <div class="out">
+                  red_team, iot, reverse_engineering, malware_analysis
+                </div>
+                <div>
+                  <span class="prompt">$</span>
+                  <span class="cmd">./authorize.sh</span>
+                </div>
+                <div class="ok">✓ scope &amp; rules of engagement required</div>
+                <div>
+                  <span class="prompt">$</span>
+                  <span class="cmd">--status</span>
+                </div>
+                <div class="ok">
+                  ✓ RootforgeCTF is live: 0xsp4rrow.github.io/RootforgeCTF/<span
+                    class="cursor"
+                  ></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="container reveal">
-      <h2 class="section-title"><span>⚡</span> Core <span>Skills</span></h2>
-      <p class="section-subtitle">
-        Specialized in offensive security and penetration testing
-      </p>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <i class="fas fa-user-secret"></i>
-          <h3>Red Team</h3>
-          <p>
-            Advanced persistent threat simulation, adversary emulation, and
-            stealth operations.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 90%"></div>
+      <!-- TRUST BAR -->
+      <section class="trust" aria-label="Highlights">
+        <div class="container">
+          <div class="trust-grid">
+            <div>
+              <div class="trust-num">4</div>
+              <div
+                class="trust-label"
+                data-en="Core services"
+                data-ar="خدمات أساسية"
+              >
+                Core services
+              </div>
+            </div>
+            <div>
+              <div class="trust-num">1</div>
+              <div class="trust-label" data-en="Project live" data-ar="مشروع متاح">
+                Project live
+              </div>
+            </div>
+            <div>
+              <div class="trust-num">100%</div>
+              <div
+                class="trust-label"
+                data-en="Authorized engagements"
+                data-ar="مهام مصرّح بها"
+              >
+                Authorized engagements
+              </div>
+            </div>
+            <div>
+              <div class="trust-num">0</div>
+              <div
+                class="trust-label"
+                data-en="Unethical work"
+                data-ar="أعمال غير أخلاقية"
+              >
+                Unethical work
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <i class="fas fa-microchip"></i>
-          <h3>IoT Pentesting</h3>
-          <p>
-            Firmware analysis, hardware hacking, and embedded systems security
-            assessment.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 85%"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <i class="fas fa-microscope"></i>
-          <h3>Reverse Engineering</h3>
-          <p>
-            Binary analysis, decompilation, and understanding malware behavior
-            at assembly level.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 80%"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <i class="fas fa-virus"></i>
-          <h3>Malware Development</h3>
-          <p>
-            Custom payloads, evasion techniques, and understanding attack
-            vectors.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 75%"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <i class="fas fa-network-wired"></i>
-          <h3>Pentesting</h3>
-          <p>
-            Network, web application, and infrastructure penetration testing.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 88%"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <i class="fas fa-code"></i>
-          <h3>Malware Analysis</h3>
-          <p>
-            Static and dynamic analysis of malicious software using debuggers
-            and sandboxes.
-          </p>
-          <div class="skill-level">
-            <div class="level-bar" style="width: 82%"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== اللغات والأدوات ===== -->
-    <section id="tools" class="tools-section reveal">
-      <h2 class="section-title">
-        <span>🛠️</span> Languages & <span>Tools</span>
-      </h2>
-      <p class="section-subtitle">
-        Technologies I use for offensive security operations
-      </p>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <i class="fab fa-python"></i>
-          <span class="tool-name">Python</span>
-          <span class="tool-type">Core Language</span>
-        </div>
-        <div class="tool-card">
-          <i class="fab fa-cuttlefish"></i>
-          <span class="tool-name">C/C++</span>
-          <span class="tool-type">System/Malware</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-microchip"></i>
-          <span class="tool-name">Assembly</span>
-          <span class="tool-type">RE & Exploits</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-terminal"></i>
-          <span class="tool-name">Bash</span>
-          <span class="tool-type">Linux Scripting</span>
-        </div>
-        <div class="tool-card">
-          <i class="fab fa-js"></i>
-          <span class="tool-name">JavaScript</span>
-          <span class="tool-type">Web Security</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-database"></i>
-          <span class="tool-name">SQL</span>
-          <span class="tool-type">Injection & DB</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-code"></i>
-          <span class="tool-name">Go</span>
-          <span class="tool-type">Network Tools</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-gem"></i>
-          <span class="tool-name">Ruby</span>
-          <span class="tool-type">Metasploit/Exploits</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-terminal"></i>
-          <span class="tool-name">PowerShell</span>
-          <span class="tool-type">Windows Red Team</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-skull"></i>
-          <span class="tool-name">Metasploit</span>
-          <span class="tool-type">Exploit Framework</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-bug"></i>
-          <span class="tool-name">IDA Pro</span>
-          <span class="tool-type">RE Tool</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-microscope"></i>
-          <span class="tool-name">Ghidra</span>
-          <span class="tool-type">RE Tool</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-network-wired"></i>
-          <span class="tool-name">Nmap</span>
-          <span class="tool-type">Network Scanner</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-bolt"></i>
-          <span class="tool-name">BeEF</span>
-          <span class="tool-type">Browser Exploitation</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-shield"></i>
-          <span class="tool-name">Burp Suite</span>
-          <span class="tool-type">Web Security</span>
-        </div>
-        <div class="tool-card">
-          <i class="fab fa-git-alt"></i>
-          <span class="tool-name">Git</span>
-          <span class="tool-type">Version Control</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-terminal"></i>
-          <span class="tool-name">Kali Linux</span>
-          <span class="tool-type">Pentesting OS</span>
-        </div>
-        <div class="tool-card">
-          <i class="fab fa-windows"></i>
-          <span class="tool-name">Windows</span>
-          <span class="tool-type">Platform</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-code"></i>
-          <span class="tool-name">x64dbg</span>
-          <span class="tool-type">Debugger</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-shield"></i>
-          <span class="tool-name">Wireshark</span>
-          <span class="tool-type">Network Analyzer</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-virus"></i>
-          <span class="tool-name">Immunity Debugger</span>
-          <span class="tool-type">Exploit Dev</span>
-        </div>
-        <div class="tool-card">
-          <i class="fas fa-cloud"></i>
-          <span class="tool-name">Shodan</span>
-          <span class="tool-type">IoT Recon</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="projects-section reveal">
-      <h2 class="section-title">
-        <span>📁</span> Featured <span>Project</span>
-      </h2>
-      <p class="section-subtitle">
-        Educational cybersecurity research & development
-      </p>
-      <div class="projects-grid" style="display: flex; justify-content: center">
-        <div class="project-card" style="max-width: 600px">
-          <div class="project-badge">
-            <i class="fas fa-keyboard"></i> Keylogger
-          </div>
-          <h3>Advanced Keylogger (Educational)</h3>
-          <p>
-            Custom keylogger developed for
-            <strong>educational purposes</strong> and
-            <strong>cybersecurity research</strong>. Includes:
-          </p>
-          <ul
-            style="
-              color: var(--text-dim);
-              font-size: 0.9rem;
-              margin: 15px 0;
-              text-align: left;
-              padding-left: 20px;
-            "
-          >
-            <li>✅ Real-time keyboard monitoring (educational)</li>
-            <li>✅ Process detection and analysis</li>
-            <li>✅ Clipboard monitoring</li>
-            <li>✅ Screenshot capture</li>
-            <li>✅ Clipboard monitoring awareness</li>
-            <li>✅ System information gathering</li>
-            <li>✅ Educational use only</li>
-          </ul>
-          <div class="project-tech">
-            <span>C++</span>
-            <span>Python</span>
-            <span>WinAPI</span>
-            <span>Linux</span>
-          </div>
-
-          <div
-            style="
-              margin-top: 20px;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              gap: 15px;
-            "
-          >
-            <a
-              href="https://mega.nz/file/vCYwyJia#BC4XtYPnbxmdESMD7aHyG2yG0fYgN2zo-DHQ0E8w5Xk"
-              target="_blank"
-              class="download-btn"
-              style="
-                display: inline-block;
-                padding: 14px 35px;
-                background: linear-gradient(
-                  135deg,
-                  var(--accent),
-                  var(--accent-alt)
-                );
-                color: var(--bg);
-                border-radius: 50px;
-                text-decoration: none;
-                font-weight: 700;
-                font-size: 1rem;
-                transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-                box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
-                position: relative;
-                overflow: hidden;
-                animation: strongPulse 1.5s ease-in-out infinite;
-              "
-              onmouseover="
-                this.style.transform = 'scale(1.08)';
-                this.style.boxShadow = '0 0 80px rgba(0,255,65,0.7)';
-                this.style.background =
-                  'linear-gradient(135deg, #00ff41, #00e5ff)';
-                this.style.animation = 'none';
-              "
-              onmouseout="
-                this.style.transform = 'scale(1)';
-                this.style.boxShadow = '0 0 30px rgba(0,255,65,0.2)';
-                this.style.background =
-                  'linear-gradient(135deg, var(--accent), var(--accent-alt))';
-                this.style.animation = 'strongPulse 1.5s ease-in-out infinite';
-              "
-              onclick="
-                this.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                  this.style.transform = 'scale(1.08)';
-                }, 150);
-              "
-            >
-              <i class="fas fa-download"></i> Download from Mega
-            </a>
-            <span style="color: var(--text-dim); font-size: 0.8rem">
-              <i class="fas fa-lock"></i> Password:
-              <strong style="color: var(--accent)">kernel123</strong>
-            </span>
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="whoami" data-ar="من أنا">whoami</div>
+            <h2 data-en="About Sparrow" data-ar="عن Sparrow">About Sparrow</h2>
             <p
-              style="color: var(--text-dim); font-size: 0.7rem; margin-top: 5px"
+              class="lead"
+              data-en="Offensive security practitioner focused on realistic, authorized testing — and clear, actionable reporting."
+              data-ar="ممارس أمن هجومي، بتركيز على اختبارات واقعية ومصرّح بها — وتقارير واضحة قابلة للتنفيذ."
             >
-              <i class="fas fa-info-circle"></i> For educational use only. Use
-              responsibly.
+              Offensive security practitioner focused on realistic, authorized
+              testing — and clear, actionable reporting.
             </p>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="about-grid">
+            <div class="about-text">
+              <p
+                data-en="I'm <strong>Sparrow</strong>, an offensive security specialist working across <strong>Red Team engagements</strong>, <strong>IoT security assessments</strong>, <strong>reverse engineering</strong>, and <strong>malware analysis</strong>."
+                data-ar="أنا <strong>Sparrow</strong>، متخصص أمن هجومي بشتغل في <strong>مهام Red Team</strong>، و<strong>تقييم أمن إنترنت الأشياء</strong>، و<strong>الهندسة العكسية</strong>، و<strong>تحليل البرمجيات الخبيثة</strong>."
+              >
+                I'm <strong>Sparrow</strong>, an offensive security specialist
+                working across <strong>Red Team engagements</strong>,
+                <strong>IoT security assessments</strong>,
+                <strong>reverse engineering</strong>, and
+                <strong>malware analysis</strong>.
+              </p>
+              <p
+                data-en="My approach is simple: <strong>authorization first</strong>, methodology over noise, and reports a developer can act on. Every engagement starts with a defined scope and Rules of Engagement — and ends with findings prioritized by real business impact."
+                data-ar="منهجي بسيط: <strong>التصريح أولاً</strong>، المنهجية أهم من الضجيج، وتقرير يقدر المطور يشتغل عليه. كل مهمة بتبدأ بنطاق محدد وRules of Engagement — وبتنتهي بنتائج مرتبة حسب الأثر الحقيقي على العمل."
+              >
+                My approach is simple: <strong>authorization first</strong>,
+                methodology over noise, and reports a developer can act on.
+                Every engagement starts with a defined scope and Rules of
+                Engagement — and ends with findings prioritized by real business
+                impact.
+              </p>
+              <p
+                data-en="I build tools and labs to understand attackers' tradecraft, and I share what I learn through write-ups and CTF content — including my live platform, <strong>RootforgeCTF</strong>."
+                data-ar="ببني أدوات ومعامل أفهم بيها أساليب المهاجمين، وبشارك اللي بتعلمه من خلال مقالات ومحتوى CTF — بما في ذلك منصتي المتاحة الآن <strong>RootforgeCTF</strong>."
+              >
+                I build tools and labs to understand attackers' tradecraft, and
+                I share what I learn through write-ups and CTF content —
+                including my live platform, <strong>RootforgeCTF</strong>.
+              </p>
 
-    <!-- ===== SERVICES ===== -->
-    <section id="services" class="services-section reveal">
-      <div class="services-header">
-        <h2>What I <span style="color: var(--accent)">Offer</span></h2>
-      </div>
-      <div class="services-container">
-        <div class="service-row">
-          <div class="service-number">01</div>
-          <div class="service-info">
-            <h3><i class="fas fa-user-secret"></i> Red Team Operations</h3>
-            <p>
-              Simulating real-world attacks to test your organization's security
-              posture and incident response capabilities.
-            </p>
+              <div style="margin-top: 28px">
+                <div class="skill-group">
+                  <h4 data-en="Languages" data-ar="اللغات البرمجية">
+                    Languages
+                  </h4>
+                  <div class="skill-tags">
+                    <span>Python</span><span>C / C++</span
+                    ><span>Assembly (x86/x64)</span><span>Bash</span
+                    ><span>PowerShell</span>
+                  </div>
+                </div>
+                <div class="skill-group">
+                  <h4 data-en="Tooling" data-ar="الأدوات">Tooling</h4>
+                  <div class="skill-tags">
+                    <span>Burp Suite</span><span>Metasploit</span
+                    ><span>IDA Pro</span><span>Ghidra</span><span>Nmap</span
+                    ><span>Wireshark</span><span>Frida</span
+                    ><span>Binwalk</span>
+                  </div>
+                </div>
+                <div class="skill-group">
+                  <h4 data-en="Domains" data-ar="المجالات">Domains</h4>
+                  <div class="skill-tags">
+                    <span>Red Team</span><span>IoT / Embedded</span
+                    ><span>Reverse Engineering</span
+                    ><span>Malware Analysis</span><span>Web App Pentest</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <h3
+                  style="margin-bottom: 14px"
+                  data-en="Trust signals"
+                  data-ar="إثباتات الثقة"
+                >
+                  Trust signals
+                </h3>
+                <div class="trust-list">
+                  <div class="trust-item">
+                    <span class="badge">CERT</span
+                    ><span
+                      data-en="[Add certification — e.g. OSCP / eJPT]"
+                      data-ar="[أضف شهادة — مثل OSCP / eJPT]"
+                      >[Add certification — e.g. OSCP / eJPT]</span
+                    >
+                  </div>
+                  <div class="trust-item">
+                    <span class="badge">LABS</span
+                    ><span
+                      data-en="Home AD + IoT lab (isolated)"
+                      data-ar="معمل AD + IoT منزلي (معزول)"
+                      >Home AD + IoT lab (isolated)</span
+                    >
+                  </div>
+                  <div class="trust-item">
+                    <span class="badge">CTF</span
+                    ><span
+                      data-en="[Add CTF profile / ranks]"
+                      data-ar="[أضف ملف CTF / ترتيب]"
+                      >[Add CTF profile / ranks]</span
+                    >
+                  </div>
+                  <div class="trust-item">
+                    <span class="badge">GITHUB</span
+                    ><span
+                      data-en="[Add public repos]"
+                      data-ar="[أضف مستودعات عامة]"
+                      >[Add public repos]</span
+                    >
+                  </div>
+                </div>
+                <p class="placeholder-note">
+                  // Replace placeholders with verifiable links before going
+                  live.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="service-row">
-          <div class="service-number">02</div>
-          <div class="service-info">
-            <h3><i class="fas fa-microchip"></i> IoT Security Assessment</h3>
-            <p>
-              Comprehensive security testing of IoT devices, firmware, and
-              communication protocols.
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="services" data-ar="الخدمات">
+              services
+            </div>
+            <h2 data-en="What I do" data-ar="اللي بعمله">What I do</h2>
+            <p
+              class="lead"
+              data-en="Scoped, authorized engagements with clear deliverables. No grey areas."
+              data-ar="مهام محددة النطاق ومصرّح بها، بمخرجات واضحة. مفيش مناطق رمادية."
+            >
+              Scoped, authorized engagements with clear deliverables. No grey
+              areas.
             </p>
           </div>
-        </div>
-        <div class="service-row">
-          <div class="service-number">03</div>
-          <div class="service-info">
-            <h3><i class="fas fa-microscope"></i> Reverse Engineering</h3>
-            <p>
-              Analyzing binaries, malware, and proprietary protocols to
-              understand their inner workings.
-            </p>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
+                </svg>
+              </div>
+              <h3 data-en="Red Team Engagement" data-ar="مهمة Red Team">
+                Red Team Engagement
+              </h3>
+              <p
+                data-en="Simulated adversary operations against your people, processes, and infrastructure."
+                data-ar="محاكاة عمليات خصم ضد أفرادك وعملياتك وبنيتك التحتية."
+              >
+                Simulated adversary operations against your people, processes,
+                and infrastructure.
+              </p>
+              <ul>
+                <li
+                  data-en="Goal-based objectives (not checklist-only)"
+                  data-ar="أهداف مبنية على الهدف (مش قائمة فحص بس)"
+                >
+                  Goal-based objectives (not checklist-only)
+                </li>
+                <li
+                  data-en="Initial access → privilege escalation → objective"
+                  data-ar="وصول أولي → تصعيد صلاحيات → الهدف"
+                >
+                  Initial access → privilege escalation → objective
+                </li>
+                <li
+                  data-en="Debrief session + prioritized remediation"
+                  data-ar="جلسة debrief + إصلاحات مرتبة"
+                >
+                  Debrief session + prioritized remediation
+                </li>
+              </ul>
+              <div class="card-meta">
+                <span>⏱ 2–4 weeks</span><span>📄 Report + PoC</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path
+                    d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"
+                  />
+                </svg>
+              </div>
+              <h3
+                data-en="IoT Security Assessment"
+                data-ar="تقييم أمن إنترنت الأشياء"
+              >
+                IoT Security Assessment
+              </h3>
+              <p
+                data-en="Hardware, firmware, and protocol-level testing of connected devices."
+                data-ar="اختبار على مستوى الهاردوير والفيرموير والبروتوكولات للأجهزة المتصلة."
+              >
+                Hardware, firmware, and protocol-level testing of connected
+                devices.
+              </p>
+              <ul>
+                <li
+                  data-en="Firmware extraction &amp; analysis"
+                  data-ar="استخراج وتحليل الفيرموير"
+                >
+                  Firmware extraction &amp; analysis
+                </li>
+                <li
+                  data-en="UART / JTAG / SPI access review"
+                  data-ar="مراجعة منافذ UART / JTAG / SPI"
+                >
+                  UART / JTAG / SPI access review
+                </li>
+                <li
+                  data-en="BLE / Wi-Fi / MQTT / custom RF protocols"
+                  data-ar="بروتوكولات BLE / Wi-Fi / MQTT / RF مخصصة"
+                >
+                  BLE / Wi-Fi / MQTT / custom RF protocols
+                </li>
+              </ul>
+              <div class="card-meta">
+                <span>⏱ 1–3 weeks</span><span>📄 Findings + fixes</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"
+                  />
+                  <path d="M9 9l6 6M15 9l-6 6" />
+                </svg>
+              </div>
+              <h3 data-en="Reverse Engineering" data-ar="الهندسة العكسية">
+                Reverse Engineering
+              </h3>
+              <p
+                data-en="Understand closed-source binaries and firmware to find what's hiding inside."
+                data-ar="فهم الملفات التنفيذية والفيرموير مغلقة المصدر لاكتشاف ما بداخلها."
+              >
+                Understand closed-source binaries and firmware to find what's
+                hiding inside.
+              </p>
+              <ul>
+                <li
+                  data-en="Static &amp; dynamic analysis (IDA / Ghidra / Frida)"
+                  data-ar="تحليل ساكن وديناميكي (IDA / Ghidra / Frida)"
+                >
+                  Static &amp; dynamic analysis (IDA / Ghidra / Frida)
+                </li>
+                <li
+                  data-en="Protocol reversing &amp; custom crypto review"
+                  data-ar="هندسة عكسية للبروتوكولات ومراجعة تشفير مخصص"
+                >
+                  Protocol reversing &amp; custom crypto review
+                </li>
+                <li
+                  data-en="Vulnerability research on target binaries"
+                  data-ar="بحث ثغرات في الملفات التنفيذية المستهدفة"
+                >
+                  Vulnerability research on target binaries
+                </li>
+              </ul>
+              <div class="card-meta">
+                <span>⏱ Scoped per target</span><span>📄 Analysis notes</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3 data-en="Malware Analysis" data-ar="تحليل البرمجيات الخبيثة">
+                Malware Analysis
+              </h3>
+              <p
+                data-en="Safe, isolated analysis of suspicious samples with actionable detection guidance."
+                data-ar="تحليل آمن ومعزول لعينات مشبوهة مع توصيات كشف قابلة للتنفيذ."
+              >
+                Safe, isolated analysis of suspicious samples with actionable
+                detection guidance.
+              </p>
+              <ul>
+                <li
+                  data-en="Sandboxed static + dynamic analysis"
+                  data-ar="تحليل ساكن وديناميكي داخل صندوق رمل"
+                >
+                  Sandboxed static + dynamic analysis
+                </li>
+                <li
+                  data-en="IOC extraction &amp; behavior mapping"
+                  data-ar="استخراج مؤشرات الاختراق ورسم السلوك"
+                >
+                  IOC extraction &amp; behavior mapping
+                </li>
+                <li
+                  data-en="Detection &amp; mitigation recommendations"
+                  data-ar="توصيات كشف وتخفيف"
+                >
+                  Detection &amp; mitigation recommendations
+                </li>
+              </ul>
+              <div class="card-meta">
+                <span>⏱ 3–10 days</span><span>📄 IOCs + report</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="service-row">
-          <div class="service-number">04</div>
-          <div class="service-info">
-            <h3><i class="fas fa-virus"></i> Malware Development</h3>
-            <p>
-              Creating custom tools and payloads for penetration testing and
-              security research.
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="projects" data-ar="المشاريع">
+              projects
+            </div>
+            <h2
+              data-en="Selected work &amp; labs"
+              data-ar="أعمال ومعامل مختارة"
+            >
+              Selected work &amp; labs
+            </h2>
+            <p
+              class="lead"
+              data-en="Case studies and lab projects. Client data is always redacted or anonymized."
+              data-ar="دراسات حالة ومشاريع معملية. بيانات العملاء دائمًا محذوفة أو مجهولة."
+            >
+              Case studies and lab projects. Client data is always redacted or
+              anonymized.
             </p>
           </div>
-        </div>
-        <div class="service-row">
-          <div class="service-number">05</div>
-          <div class="service-info">
-            <h3><i class="fas fa-network-wired"></i> Penetration Testing</h3>
-            <p>
-              Comprehensive network, web, and infrastructure security
-              assessments.
-            </p>
+
+          <div class="grid-2">
+            <!-- RootforgeCTF -->
+            <div class="project-card feature-project">
+              <div class="project-inner">
+                <div>
+                  <div class="project-title-row">
+                    <h3>RootforgeCTF</h3>
+                    <span
+                      class="project-badge badge-live"
+                      data-en="Live"
+                      data-ar="متاح"
+                      >Live</span
+                    >
+                  </div>
+                  <p
+                    data-en="A hands-on CTF platform focused on realistic offensive security challenges — web, IoT, reverse engineering, and forensics. Built to sharpen practical skills and share the tradecraft I love."
+                    data-ar="منصة CTF عملية بتركيز على تحديات أمن هجومي واقعية — ويب، إنترنت أشياء، هندسة عكسية، وتحليل جنائي. مبنية لصقل المهارات العملية ومشاركة المعرفة."
+                  >
+                    A hands-on CTF platform focused on realistic offensive
+                    security challenges — web, IoT, reverse engineering, and
+                    forensics. Built to sharpen practical skills and share the
+                    tradecraft I love.
+                  </p>
+                  <div class="project-tags">
+                    <span>CTF</span><span>Platform</span
+                    ><span>Offensive Security</span><span>Learning</span>
+                  </div>
+                  <div class="hero-cta" style="margin-top: 20px">
+                    <a
+                      href="https://0xsp4rrow.github.io/RootforgeCTF/"
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-primary"
+                      data-en="Visit RootforgeCTF →"
+                      data-ar="زيارة RootforgeCTF →"
+                      >Visit RootforgeCTF →</a
+                    >
+                  </div>
+                  <p class="notify-note">
+                    // Live now — try the challenges and let me know what you
+                    think.
+                  </p>
+                </div>
+                <div class="ctf-visual" aria-hidden="true" dir="ltr">
+                  <div>
+                    <span class="k">name</span>
+                    <span class="v">RootforgeCTF</span>
+                  </div>
+                  <div>
+                    <span class="k">status</span>
+                    <span class="v">live</span>
+                  </div>
+                  <div>
+                    <span class="k">categories</span>
+                    <span class="v">[web, iot, re, forensics]</span>
+                  </div>
+                  <div>
+                    <span class="k">build</span>
+                    <span class="v">■■■■■■■■■■ 100%</span>
+                  </div>
+                  <div>
+                    <span class="k">url</span>
+                    <span class="v">0xsp4rrow.github.io/RootforgeCTF/</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Keylogger — Educational Research -->
+            <div class="project-card keylogger-card">
+              <div class="project-top">
+                <span
+                  class="project-badge badge-research"
+                  data-en="Educational Research"
+                  data-ar="بحث تعليمي"
+                  >Educational Research</span
+                >
+              </div>
+              <h3
+                data-en="Keylogger (Educational Research)"
+                data-ar="Keylogger (بحث تعليمي)"
+              >
+                Keylogger (Educational Research)
+              </h3>
+              <p
+                data-en="A Python-based keylogger built <strong>strictly for learning</strong> how input-capture malware works — so defenders can detect and stop it. Developed and executed only in an isolated VM lab. This is a research case study covering implementation patterns, detection signatures, and mitigation guidance — <strong>no runnable code is distributed</strong>."
+                data-ar="Keylogger بلغة Python مبني <strong>للتعلّم فقط</strong> لفهم كيفية عمل برمجيات التقاط الإدخال — حتى يستطيع المدافعون كشفها وإيقافها. تم تطويره وتشغيله فقط في معمل VM معزول. هذه دراسة حالة بحثية تغطي أنماط التنفيذ وتوقيعات الكشف وإرشادات التخفيف — <strong>لا يتم توزيع أي كود قابل للتشغيل</strong>."
+              >
+                A Python-based keylogger built
+                <strong>strictly for learning</strong> how input-capture malware
+                works — so defenders can detect and stop it. Developed and
+                executed only in an isolated VM lab. This is a research case
+                study covering implementation patterns, detection signatures,
+                and mitigation guidance —
+                <strong>no runnable code is distributed</strong>.
+              </p>
+              <div class="warning-note">
+                <span aria-hidden="true">⚠</span>
+                <span
+                  data-en="Educational purposes only — isolated lab environment — no code distributed"
+                  data-ar="لأغراض تعليمية فقط — بيئة معمل معزولة — لا يتم توزيع أي كود"
+                  >Educational purposes only — isolated lab environment — no
+                  code distributed</span
+                >
+              </div>
+              <div class="project-tags">
+                <span>Python</span><span>Malware Research</span
+                ><span>Isolated Lab</span><span>Detection</span>
+              </div>
+            </div>
+
+            <!-- IoT -->
+            <div class="project-card">
+              <div class="project-top">
+                <span
+                  class="project-badge badge-lab"
+                  data-en="Case Study"
+                  data-ar="دراسة حالة"
+                  >Case Study</span
+                >
+              </div>
+              <h3
+                data-en="IoT Firmware Assessment (Lab)"
+                data-ar="تقييم فيرموير IoT (معمل)"
+              >
+                IoT Firmware Assessment (Lab)
+              </h3>
+              <p
+                data-en="Extracted and analyzed firmware from a consumer IP camera in an isolated lab: UART access, filesystem review, hardcoded credentials, and an unauthenticated command endpoint."
+                data-ar="استخراج وتحليل فيرموير كاميرا IP استهلاكية في معمل معزول: منفذ UART، مراجعة نظام الملفات، بيانات اعتماد مضمّنة، ونقطة أوامر بدون مصادقة."
+              >
+                Extracted and analyzed firmware from a consumer IP camera in an
+                isolated lab: UART access, filesystem review, hardcoded
+                credentials, and an unauthenticated command endpoint.
+              </p>
+              <div class="project-tags">
+                <span>IoT</span><span>Firmware</span><span>UART</span
+                ><span>Binwalk</span>
+              </div>
+            </div>
+
+            <!-- AD Lab -->
+            <div class="project-card">
+              <div class="project-top">
+                <span
+                  class="project-badge badge-lab"
+                  data-en="Case Study"
+                  data-ar="دراسة حالة"
+                  >Case Study</span
+                >
+              </div>
+              <h3
+                data-en="Active Directory Red Team Lab"
+                data-ar="معمل Red Team على Active Directory"
+              >
+                Active Directory Red Team Lab
+              </h3>
+              <p
+                data-en="Built a multi-host AD environment to practice initial access, lateral movement, and privilege escalation paths — with full attack-path mapping and defensive recommendations."
+                data-ar="بناء بيئة AD متعددة الأجهزة للتدرّب على الوصول الأولي، والحركة الجانبية، ومسارات تصعيد الصلاحيات — مع رسم كامل لمسار الهجوم وتوصيات دفاعية."
+              >
+                Built a multi-host AD environment to practice initial access,
+                lateral movement, and privilege escalation paths — with full
+                attack-path mapping and defensive recommendations.
+              </p>
+              <div class="project-tags">
+                <span>Red Team</span><span>AD</span
+                ><span>Privilege Escalation</span>
+              </div>
+            </div>
+
+            <!-- Malware workflow -->
+            <div class="project-card">
+              <div class="project-top">
+                <span
+                  class="project-badge badge-lab"
+                  data-en="Write-up"
+                  data-ar="مقال"
+                  >Write-up</span
+                >
+              </div>
+              <h3
+                data-en="Safe Malware Analysis Workflow"
+                data-ar="سير عمل آمن لتحليل البرمجيات الخبيثة"
+              >
+                Safe Malware Analysis Workflow
+              </h3>
+              <p
+                data-en="A documented, repeatable workflow for analyzing suspicious samples in an isolated environment — from initial triage to IOC extraction and detection guidance."
+                data-ar="سير عمل موثّق وقابل للتكرار لتحليل عينات مشبوهة في بيئة معزولة — من الفرز الأولي إلى استخراج مؤشرات الاختراق وتوصيات الكشف."
+              >
+                A documented, repeatable workflow for analyzing suspicious
+                samples in an isolated environment — from initial triage to IOC
+                extraction and detection guidance.
+              </p>
+              <div class="project-tags">
+                <span>Malware Analysis</span><span>IOCs</span
+                ><span>Sandbox</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== CERTIFICATIONS ===== -->
-    <section class="cert-section reveal">
-      <h2 class="section-title">
-        <span>📜</span> Certifications & <span>Training</span>
-      </h2>
-      <p class="section-subtitle">Continuous learning in cybersecurity</p>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>CEH</h4>
-          <p>Certified Ethical Hacker</p>
+      <!-- WRITE-UPS -->
+      <section id="writeups">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="write-ups" data-ar="مقالات">
+              write-ups
+            </div>
+            <h2 data-en="Notes from the field" data-ar="ملاحظات من الميدان">
+              Notes from the field
+            </h2>
+            <p
+              class="lead"
+              data-en="Educational content and lab write-ups. All samples and targets are handled in isolated environments."
+              data-ar="محتوى تعليمي ومقالات معملية. كل العينات والأهداف تتعامل داخل بيئات معزولة."
+            >
+              Educational content and lab write-ups. All samples and targets are
+              handled in isolated environments.
+            </p>
+          </div>
+          <div class="grid-3">
+            <a href="#" class="writeup-card">
+              <div class="writeup-meta">
+                <span>IoT</span><span>·</span><span>8 min read</span>
+              </div>
+              <h3
+                data-en="IoT Firmware Extraction — A Practical Guide"
+                data-ar="استخراج فيرموير IoT — دليل عملي"
+              >
+                IoT Firmware Extraction — A Practical Guide
+              </h3>
+              <p
+                data-en="From dumping flash to unpacking a rootfs and finding the interesting bits."
+                data-ar="من تفريغ الفلاش إلى فك حزمة rootfs والعثور على الأجزاء المهمة."
+              >
+                From dumping flash to unpacking a rootfs and finding the
+                interesting bits.
+              </p>
+              <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
+            </a>
+            <a href="#" class="writeup-card">
+              <div class="writeup-meta">
+                <span>Reverse Engineering</span><span>·</span
+                ><span>10 min read</span>
+              </div>
+              <h3
+                data-en="Reverse Engineering a Crackme"
+                data-ar="هندسة عكسية لـ Crackme"
+              >
+                Reverse Engineering a Crackme
+              </h3>
+              <p
+                data-en="Static + dynamic approach to solving a simple crackme with Ghidra and GDB."
+                data-ar="منهج ساكن + ديناميكي لحل crackme بسيط باستخدام Ghidra و GDB."
+              >
+                Static + dynamic approach to solving a simple crackme with
+                Ghidra and GDB.
+              </p>
+              <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
+            </a>
+            <a href="#" class="writeup-card">
+              <div class="writeup-meta">
+                <span>Red Team</span><span>·</span><span>12 min read</span>
+              </div>
+              <h3 data-en="Building a Home AD Lab" data-ar="بناء معمل AD منزلي">
+                Building a Home AD Lab
+              </h3>
+              <p
+                data-en="Setting up a realistic Active Directory environment for offensive practice."
+                data-ar="إعداد بيئة Active Directory واقعية للتدرّب الهجومي."
+              >
+                Setting up a realistic Active Directory environment for
+                offensive practice.
+              </p>
+              <span class="read" data-en="Read →" data-ar="اقرأ →">Read →</span>
+            </a>
+          </div>
         </div>
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>OSCP</h4>
-          <p>Offensive Security Certified Professional</p>
+      </section>
+
+      <!-- HOW I WORK -->
+      <section id="how">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="process" data-ar="المنهجية">
+              process
+            </div>
+            <h2 data-en="How I work" data-ar="كيف أعمل">How I work</h2>
+            <p
+              class="lead"
+              data-en="A predictable, documented process — so you always know what's happening and why."
+              data-ar="عملية متوقعة وموثّقة — بحيث تعرف دائمًا ماذا يحدث ولماذا."
+            >
+              A predictable, documented process — so you always know what's
+              happening and why.
+            </p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3 data-en="Authorization &amp; Scope" data-ar="التصريح والنطاق">
+                Authorization &amp; Scope
+              </h3>
+              <p
+                data-en="Written authorization, defined targets, and a signed Rules of Engagement before any testing begins."
+                data-ar="تصريح مكتوب، أهداف محددة، وRules of Engagement موقّعة قبل بدء أي اختبار."
+              >
+                Written authorization, defined targets, and a signed Rules of
+                Engagement before any testing begins.
+              </p>
+            </div>
+            <div class="step">
+              <h3 data-en="Recon &amp; Planning" data-ar="الاستطلاع والتخطيط">
+                Recon &amp; Planning
+              </h3>
+              <p
+                data-en="Passive and active reconnaissance to map the attack surface and prioritize high-value paths."
+                data-ar="استطلاع سلبي ونشط لرسم سطح الهجوم وترتيب المسارات عالية القيمة."
+              >
+                Passive and active reconnaissance to map the attack surface and
+                prioritize high-value paths.
+              </p>
+            </div>
+            <div class="step">
+              <h3 data-en="Testing" data-ar="الاختبار">Testing</h3>
+              <p
+                data-en="Manual, methodology-driven testing with clear evidence capture. No noisy, unverified scanning."
+                data-ar="اختبار يدوي قائم على منهجية مع توثيق واضح للأدلة. لا فحص صاخب وغير موثّق."
+              >
+                Manual, methodology-driven testing with clear evidence capture.
+                No noisy, unverified scanning.
+              </p>
+            </div>
+            <div class="step">
+              <h3 data-en="Reporting" data-ar="التقرير">Reporting</h3>
+              <p
+                data-en="Findings prioritized by business impact, with reproducible PoCs and concrete remediation steps."
+                data-ar="نتائج مرتبة حسب الأثر على العمل، مع PoCs قابلة للتكرار وخطوات إصلاح ملموسة."
+              >
+                Findings prioritized by business impact, with reproducible PoCs
+                and concrete remediation steps.
+              </p>
+            </div>
+            <div class="step">
+              <h3 data-en="Debrief" data-ar="جلسة الشرح">Debrief</h3>
+              <p
+                data-en="A walkthrough session with your team so findings are understood — not just filed away."
+                data-ar="جلسة شرح مع فريقك بحيث النتائج تُفهم — مش بس تُحفظ في ملف."
+              >
+                A walkthrough session with your team so findings are understood
+                — not just filed away.
+              </p>
+            </div>
+            <div class="step">
+              <h3 data-en="Retest" data-ar="إعادة الاختبار">Retest</h3>
+              <p
+                data-en="Verify fixes after remediation and issue a clean retest report on request."
+                data-ar="التحقق من الإصلاحات بعد المعالجة وإصدار تقرير إعادة اختبار نظيف عند الطلب."
+              >
+                Verify fixes after remediation and issue a clean retest report
+                on request.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>IoT Security</h4>
-          <p>IoT Penetration Testing</p>
+      </section>
+
+      <!-- ETHICS -->
+      <section id="ethics">
+        <div class="container">
+          <div class="section-head">
+            <div
+              class="eyebrow"
+              data-en="ethics &amp; legal"
+              data-ar="الأخلاقيات والقانون"
+            >
+              ethics &amp; legal
+            </div>
+            <h2
+              data-en="Ethics &amp; Legal Policy"
+              data-ar="سياسة الأخلاقيات والقانون"
+            >
+              Ethics &amp; Legal Policy
+            </h2>
+            <p
+              class="lead"
+              data-en="Security work only matters if it's done responsibly. These rules are non-negotiable."
+              data-ar="العمل الأمني ليه قيمة فقط لو اتعمل بمسؤولية. القواعد دي غير قابلة للتفاوض."
+            >
+              Security work only matters if it's done responsibly. These rules
+              are non-negotiable.
+            </p>
+          </div>
+          <div class="ethics">
+            <h3>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span
+                data-en="Non-negotiable rules"
+                data-ar="قواعد غير قابلة للتفاوض"
+                >Non-negotiable rules</span
+              >
+            </h3>
+            <ul class="ethics-list">
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="No testing without explicit, written authorization from the asset owner."
+                  data-ar="لا اختبار بدون تصريح مكتوب وصريح من مالك الأصل."
+                  >No testing without explicit, written authorization from the
+                  asset owner.</span
+                >
+              </li>
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="All educational projects, malware analysis, and reverse engineering happen in isolated lab environments — never on production or third-party systems."
+                  data-ar="كل المشاريع التعليمية وتحليل البرمجيات الخبيثة والهندسة العكسية تتم في بيئات معملية معزولة — أبدًا على أنظمة إنتاج أو أنظمة طرف ثالث."
+                  >All educational projects, malware analysis, and reverse
+                  engineering happen in isolated lab environments — never on
+                  production or third-party systems.</span
+                >
+              </li>
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="I do not accept engagements against systems I do not own or have documented permission to test."
+                  data-ar="لا أقبل مهام ضد أنظمة لا أملكها أو ليس لدي إذن موثّق باختبارها."
+                  >I do not accept engagements against systems I do not own or
+                  have documented permission to test.</span
+                >
+              </li>
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="Client data, findings, and reports are confidential by default."
+                  data-ar="بيانات العملاء والنتائج والتقارير سرية بشكل افتراضي."
+                  >Client data, findings, and reports are confidential by
+                  default.</span
+                >
+              </li>
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="No distribution of malicious tooling for real-world abuse. Educational content is clearly labeled and shared responsibly."
+                  data-ar="لا توزيع لأدوات خبيثة لإساءة استخدام في الواقع. المحتوى التعليمي موسوم بوضوح ويُشارك بمسؤولية."
+                  >No distribution of malicious tooling for real-world abuse.
+                  Educational content is clearly labeled and shared
+                  responsibly.</span
+                >
+              </li>
+              <li>
+                <span class="check">✓</span
+                ><span
+                  data-en="Vulnerabilities discovered outside an engagement will be reported responsibly to the owner."
+                  data-ar="الثغرات المكتشفة خارج أي مهمة سيتم الإبلاغ عنها بمسؤولية للمالك."
+                  >Vulnerabilities discovered outside an engagement will be
+                  reported responsibly to the owner.</span
+                >
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>Malware Analysis</h4>
-          <p>Advanced Malware Analysis</p>
-        </div>
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>Red Team</h4>
-          <p>Red Team Operations</p>
-        </div>
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>RE</h4>
-          <p>Reverse Engineering</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== FOOTER ===== -->
-    <footer id="contact" class="reveal">
-      <h2><i class="fas fa-terminal"></i> Let's Hack Together</h2>
-      <p style="font-size: 1.2rem; font-weight: 700; margin-bottom: 15px">
-        <span style="color: var(--accent-alt)">Sparrow</span>
-      </p>
-      <p>
-        <i class="fas fa-envelope"></i>
-        <span class="email">0xSparrow.exe@gmail.com</span>
-      </p>
-      <div class="socials">
-        <a href="https://github.com/0xsp4rrow" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-          ><i class="fab fa-github"></i
-        ></a>
-      </div>
-
-      <p style="margin-top: 40px; color: var(--text-dim); font-size: 0.8rem">
-        <i class="fas fa-skull"></i> 2026 Sparrow | Offensive
-        Security Specialist
-      </p>
-    </footer>
-
-    <!-- ===== JAVASCRIPT ===== -->
-    <script>
-      (function () {
-        // 1. Reveal Animation
-        const reveal = () => {
-          const reveals = document.querySelectorAll(".reveal");
-          reveals.forEach((element) => {
-            const windowHeight = window.innerHeight;
-            const elementTop = element.getBoundingClientRect().top;
-            const elementVisible = 150;
-            if (elementTop < windowHeight - elementVisible) {
-              element.classList.add("active");
-            }
-          });
-        };
-
-        window.addEventListener("scroll", reveal);
-        window.addEventListener("DOMContentLoaded", reveal);
-
-        // 2. Navbar Background Change
-        const nav = document.querySelector(".navbar");
-        const hero = document.querySelector(".hero");
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 50) {
-            nav.style.background = "rgba(10, 10, 15, 0.95)";
-            nav.style.padding = "15px 10%";
-          } else {
-            nav.style.background = "transparent";
-            nav.style.padding = "20px 10%";
-          }
-        });
-
-        // 3. Skill Level Animation
-        const skillBars = document.querySelectorAll(".level-bar");
-        const animateSkills = () => {
-          skillBars.forEach((bar) => {
-            const rect = bar.getBoundingClientRect();
-            if (rect.top < window.innerHeight - 50) {
-              const width = bar.style.width;
-              bar.style.width = "0%";
-              setTimeout(() => {
-                bar.style.width = width;
-              }, 100);
-            }
-          });
-        };
-
-        window.addEventListener("scroll", animateSkills);
-        window.addEventListener("DOMContentLoaded", animateSkills);
-
-        // 4. Hero background change on name hover
-        const cyberName = document.querySelector(".cyber-name");
-        if (cyberName) {
-          cyberName.addEventListener("mouseenter", () => {
-            hero.style.transition = "background 0.8s ease";
-            hero.style.background =
-              "radial-gradient(ellipse at center, #0a0a1a 0%, #0a0a0f 100%)";
-          });
-
-          cyberName.addEventListener("mouseleave", () => {
-            hero.style.background =
-              "radial-gradient(ellipse at center, #0a0a1a 0%, #050508 100%)";
-          });
-        }
-
-        console.log(" Sparrow | Cybersecurity Portfolio");
-        console.log(" Offensive Security Specialist");
-        console.log(" Red Team • IoT Pentesting • RE • Malware Dev");
-      })();
-    </script>
-  </body>
-</html>
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow" data-en="contact" data-ar="تواصل">contact</div>
+            <h2 data-en="Let's talk" data-ar="لنتحدث">Let's talk</h2>
+            <p
+              class="lead"
+              data-en="Tell me about your scope and timeline. I usually respond within 48 hours."
+              data-ar="احكيلي عن النطاق والجدول الزمني. عادةً برد خلال 48 ساعة."
+            >
+              Tell me about your scope and timeline. I usually respond within 48
+              hours.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3
+                style="margin-bottom: 8px"
+                data-en="Direct contact"
+                data-ar="تواصل مباشر"
+              >
+                Direct contact
+              </h3>
+              <p
+                style="color: var(--text-dim); font-size: 0.92rem"
+                data-en="Prefer email? Reach out directly — include a brief scope and timeline."
+                data-ar="تفضّل الإيميل؟ تواصل مباشرة — اذكر النطاق والجدول الزمني بإيجاز."
+              >
+                Prefer email? Reach out directly — include a brief scope and
+                timeline.
+              </p>
+              <div class="contact-info">
+                <div class="contact-row">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                   
