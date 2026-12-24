@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr" >
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WRITE-UP TITLE — 0xSparrow</title>
+    <meta name="description" content="One sentence that says what this write-up covers." />
+    <!-- Remove the next line when you publish a real write-up -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="../assets/sparrow-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container bar-inner">
+        <a href="../index.html" class="brand" aria-label="0xSparrow home">
+          <img class="brand-mark" src="../assets/sparrow-mark.svg" alt="" width="36" height="32" /><span><span class="x">0x</span>Sparrow</span>
+        </a>
+        <a class="pill-btn" href="../index.html#writeups">← Write-ups</a>
+      </div>
+    </header>
+
+    <main>
+      <article class="article">
+        <div class="article-wrap">
+          <a class="back-link" href="../index.html#writeups">← Back to write-ups</a>
+
+          <div class="article-tags"><span>CTF</span><span>Web</span></div>
+          <h1>Write-up title goes here</h1>
+          <div class="article-meta">
+            <span>2026-01-01</span><span>·</span><span>8 min read</span><span>·</span><span>by 0xSparrow</span>
+          </div>
+
+          <div class="prose">
+            <div class="callout warn">
+              <strong>Scope</strong>
+              Everything here was done on a CTF challenge or an isolated lab I own. Never test systems without written authorization.
+            </div>
+
+            <h2>Summary</h2>
+            <p>Two or three sentences: what the target was, what the weakness was, and what the end result was.</p>
+
+            <h2>Environment</h2>
+            <ul>
+              <li>Platform: Hack The Box / TryHackMe / RootforgeCTF / own lab</li>
+              <li>Difficulty: Easy / Medium / Hard</li>
+              <li>Tools: Nmap, Burp Suite, ...</li>
+            </ul>
+
+            <h2>Recon</h2>
+            <p>What you scanned and what you found. Paste the commands and the relevant part of the output.</p>
+<pre><code>nmap -sC -sV -p- 10.10.10.10
+# keep only the lines that matter</code></pre>
+
+            <h2>Foothold</h2>
+            <p>How you got in. Explain <strong>why</strong> it worked, not only which command you ran.</p>
+
+            <h2>Privilege escalation</h2>
+            <p>The path from the first shell to root or admin.</p>
+
+            <h2>Defensive takeaways</h2>
+            <p>How a defender would detect or prevent each step. This section is what makes a write-up valuable to hiring managers.</p>
+            <ul>
+              <li>Fix for the foothold issue</li>
+              <li>Fix for the privilege escalation issue</li>
+              <li>Detection idea (log source, alert)</li>
+            </ul>
+
+            <h2>Lessons learned</h2>
+            <p>What you would do differently next time, and what you learned.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> 0xSparrow.</span>
+          <a href="../index.html#writeups">← All write-ups</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/site.js"></script>
+  </body>
+</html>
