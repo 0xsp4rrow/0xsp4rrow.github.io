@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /writeups/template.html
+
+Sitemap: https://0xsp4rrow.github.io/sitemap.xml
